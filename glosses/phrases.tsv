@@ -1,0 +1,79 @@
+pattern	gloss	flags
+# Idioms and set phrases. pattern: a regular expression over the words of
+# the text in modern spelling, lower case, separated by single spaces
+# (punctuation removed); matching ignores case unless the pattern says (?-i:…).
+# Longer patterns should come before shorter ones that they contain.
+по крайней мере	at least
+не смотря на то	nevertheless, in spite of that
+не смотря на	in spite of (= несмотря на)
+одним словом	in a word, in short
+то есть	that is
+между тем как	whereas, while
+между тем	meanwhile; yet
+таким образом	thus, in this way
+образ\S* мыслей	way of thinking
+поряд\S* вещей	order of things
+точк\S* зрения	point of view
+что либо	anything (= что-либо)
+когда либо	ever (= когда-либо)
+тому десять лет	ten years ago
+лет десять тому назад	some ten years ago
+взяли верх	gained the upper hand
+берет верх	gets the upper hand
+по большей части	for the most part
+так называемых	so-called
+мало по малу	little by little (= мало-помалу)
+на счет	at the expense of (= за счёт)
+по мере того как	(in proportion) as
+по мере	in proportion to; as
+во все продолжение	throughout
+в продолжение	in the course of, during
+смотря по	depending on
+с тех самых пор с которых	from the very time when
+с тех пор как	since (the time when)
+до сих пор	until now, still
+до тех пор	as long as (… покуда)
+вот от чего	that is why
+от того что	because
+(?-i:От) того	hence, therefore
+от чего	whence, as a result of which
+вот почему	that is why
+в противном случае	otherwise
+на жизнь и смерть	to the death
+одно и тоже	one and the same
+не что иное как	nothing other than
+с другой стороны	on the other hand
+между прочим	among other things
+во всякое время	at every time
+во всей силе	in full force
+во многих отношениях	in many respects
+в доказательство	as proof
+без сомнения	without doubt
+нет сомнения	there is no doubt
+как бы	as if, as it were
+не столько	not so much (… сколько: as)
+нельзя не	one cannot help (doing)
+дело только в том	the point is merely
+в общих чертах	in general outline
+с некоторого времени	for some time now
+со вчерашнего дня	since yesterday (i.e. is no newcomer)
+в сравнении с	in comparison with
+речь идет о	it is a question of
+в течение	in the course of
+по временам	at times
+на минуту	for a moment
+в ряду	among, in the ranks of
+и т п	etc. (= и тому подобное)
+не ужели	really? surely not? (= неужели)
+имеют силу	are in force
+с трудом	with difficulty
+и так(?! же)	so, thus (= итак)
+чем менее	the less … (тем более: the more)
+так же	in the same way (… как: as)
+между собою	with each other, among themselves
+друг другу	to each other
+сам\S* с собою	with oneself (consistent, at one)
+так что	so that
+и без того	even without that, already
+по сущности своей	in its very nature
+для того чтобы	in order to
