@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
-"""Build the glossed reading edition of one essay: text + glosses → Typst → PDF.
+"""Build the glossed reading edition: text + glosses → Typst → PDF.
 
-  .venv/bin/python tools/build.py text/19vek.txt [options]
+  .venv/bin/python tools/build.py [PIECE ...] [options]
+
+A piece is a text/NAME.txt with its metadata in text/NAME.toml; with no
+PIECE, all pieces are built. Each piece becomes build/NAME.pdf; the glossary
+of basic vocabulary, build/glossary.pdf, is shared by all pieces and always
+covers all of them.
 
 Proficiency is set by --known N: the reader is assumed to know the N most
 frequent Russian lemmas (RNC frequency list); every other word gets a gloss,
@@ -14,6 +19,7 @@ import os
 import re
 import subprocess
 import sys
+import tomllib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kirlib as K  # noqa: E402
@@ -34,13 +40,24 @@ def read_tsv(path):
     return rows
 
 
-def load_glosses():
+def load_glosses(piece=None):
+    """The shared lexicon, form overrides and phrases; with a piece, its own
+    glosses (glosses/NAME.lexicon.tsv, NAME.forms.tsv: senses right only in
+    that text) are laid over the shared ones."""
     lexicon = {}
-    for lemma, gloss, flags, _ in read_tsv(os.path.join(GLOSSES, "lexicon.tsv")):
-        lexicon[norm(lemma)] = (gloss, set(flags.split()))
+    paths = [os.path.join(GLOSSES, "lexicon.tsv")]
+    if piece and os.path.exists(os.path.join(GLOSSES, piece + ".lexicon.tsv")):
+        paths.append(os.path.join(GLOSSES, piece + ".lexicon.tsv"))
+    for path in paths:
+        for lemma, gloss, flags, _ in read_tsv(path):
+            lexicon[norm(lemma)] = (gloss, set(flags.split()))
     forms = {}
-    for form, lemma, gloss, flags in read_tsv(os.path.join(GLOSSES, "forms.tsv")):
-        forms[form] = (lemma, gloss or None, set(flags.split()) if flags else None)
+    paths = [os.path.join(GLOSSES, "forms.tsv")]
+    if piece and os.path.exists(os.path.join(GLOSSES, piece + ".forms.tsv")):
+        paths.append(os.path.join(GLOSSES, piece + ".forms.tsv"))
+    for path in paths:
+        for form, lemma, gloss, flags in read_tsv(path):
+            forms[form] = (lemma, gloss or None, set(flags.split()) if flags else None)
     phrases = []
     for pattern, gloss, flags, _ in read_tsv(os.path.join(GLOSSES, "phrases.tsv")):
         phrases.append((pattern, re.compile(r"(?<!\S)(?:" + pattern + r")(?!\S)", re.I),
@@ -245,8 +262,9 @@ def segments(plain, italics, spans, notes_at):
         for k in range(s, e):
             occ[k] = i
     note = [None] * n
-    for at, nid in notes_at:
-        note[at] = note[at + 1] = nid
+    for at, length, nid in notes_at:
+        for k in range(at, at + length):
+            note[k] = nid
     segs, k = [], 0
     while k < n:
         if plain[k] == " ":
@@ -255,7 +273,9 @@ def segments(plain, italics, spans, notes_at):
             k += 1
         elif note[k] is not None:
             segs.append({"n": note[k]})
-            k += 2
+            nid = note[k]
+            while k < n and note[k] == nid:
+                k += 1
         else:
             j = k
             while (j < n and plain[j] != " " and note[j] is None
@@ -266,9 +286,26 @@ def segments(plain, italics, spans, notes_at):
     return segs
 
 
-def build(args):
-    lexicon, forms, phrases = load_glosses()
-    pages = K.read_text(args.text)
+def pieces():
+    """All pieces, in the order of the 1911 volumes: [(name, meta)]."""
+    found = []
+    for fn in os.listdir(os.path.join(K.ROOT, "text")):
+        if fn.endswith(".toml"):
+            if not os.path.exists(os.path.join(K.ROOT, "text", fn[:-5] + ".txt")):
+                print(f"(skipping {fn[:-5]}: no text/{fn[:-5]}.txt yet)")
+                continue
+            meta = tomllib.load(open(os.path.join(K.ROOT, "text", fn), "rb"))
+            first = int(re.match(r"\d+", meta["pages"]).group(0))
+            found.append((("I", "II", "III").index(meta["volume"]), first, fn[:-5], meta))
+    return [(name, meta) for _, _, name, meta in sorted(found)]
+
+
+def build(name, meta, args):
+    """Analyse one piece and write build/NAME.json and build/NAME.typ.
+    Return (missing glosses, all its occurrences)."""
+    lexicon, forms, phrases = load_glosses(name)
+    pages = K.read_text(os.path.join(K.ROOT, "text", name + ".txt"))
+    typ = os.path.join(K.ROOT, "build", name + ".typ")
     missing, occs, blocks, segs, notes, vocab = {}, [], [], [], [], []
     # author's footnotes, in order; their markers "*)" are matched in order
     note_texts = [p for _, paras in pages for p in paras if p.kind == "note"]
@@ -298,8 +335,8 @@ def build(args):
             plain, italics = strip_markup(p.text)
             spans = gloss_spans(plain, num) if p.kind == "p" else []
             notes_at = []
-            for m in re.finditer(r"\*\)", plain):
-                notes_at.append((m.start(), marker_count))
+            for m in re.finditer(r"\*+\)", plain):     # *) or **)
+                notes_at.append((m.start(), m.end() - m.start(), marker_count))
                 marker_count += 1
             new = segments(plain, italics, spans, notes_at)
             marker = [{"pb": num}] if first_on_page and num != first else []
@@ -315,35 +352,45 @@ def build(args):
         sys.exit(f"{marker_count} note markers but {len(notes)} notes")
     data = {"settings": {"gap": args.gap, "mark": args.mark, "first-page": first},
             "blocks": blocks, "segs": segs, "notes": notes, "occ": occs}
-    os.makedirs(os.path.dirname(args.typ), exist_ok=True)
-    jpath = args.typ[:-4] + ".json"
-    json.dump(data, open(jpath, "w", encoding="utf-8"), ensure_ascii=False)
-    typst_dir = os.path.relpath(os.path.join(K.ROOT, "typst"), os.path.dirname(args.typ))
-    open(args.typ, "w", encoding="utf-8").write("\n".join([
-        f'#import "{typst_dir}/edition.typ": *',
-        f'#import "{typst_dir}/front.typ": *',
-        f"#show: edition.with(title: {tstr(args.title)})",
-        f"#front(known: {args.known}, repeat: {args.repeat}, gap: {args.gap}, "
+    os.makedirs(os.path.dirname(typ), exist_ok=True)
+    json.dump(data, open(typ[:-4] + ".json", "w", encoding="utf-8"), ensure_ascii=False)
+    open(typ, "w", encoding="utf-8").write("\n".join([
+        '#import "/typst/edition.typ": *',
+        '#import "/typst/front.typ": *',
+        f'#let meta = toml("/text/{name}.toml")',
+        "#show: edition.with(title: meta.title)",
+        f"#front(meta, known: {args.known}, repeat: {args.repeat}, gap: {args.gap}, "
         f"cognates: {'true' if args.cognates else 'false'})",
-        f'#essay(json("{os.path.basename(jpath)}"), running: {tstr(args.running)})', ""]))
-    # the separate glossary of basic words
+        f'#essay(json("{name}.json"), running: meta.running)', ""]))
+    return missing, vocab
+
+
+def write_glossary(vocab, all_pieces, args):
+    """The shared glossary of basic words, over all pieces: build/glossary.*"""
+    lexicon, _, _ = load_glosses()
     gdata = glossary(vocab, lexicon, args)
-    gdata["settings"] = {"title": args.title, "known": args.known}
-    gjson = args.gtyp[:-4] + ".json"
-    json.dump(gdata, open(gjson, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-    open(args.gtyp, "w", encoding="utf-8").write("\n".join([
-        f'#import "{typst_dir}/glossary.typ": *',
-        f'#glossary(json("{os.path.basename(gjson)}"))', ""]))
+    gdata["settings"] = {"known": args.known,
+                         "pieces": [{"title": m["title"], "year": m["year"]}
+                                    for _, m in all_pieces]}
+    gtyp = os.path.join(K.ROOT, "build", "glossary.typ")
+    json.dump(gdata, open(gtyp[:-4] + ".json", "w", encoding="utf-8"),
+              ensure_ascii=False, indent=0)
+    open(gtyp, "w", encoding="utf-8").write(
+        '#import "/typst/glossary.typ": *\n#glossary(json("glossary.json"))\n')
     count = lambda sec: (sum("head" in it for g in sec for it in g["items"]),
                          sum("xref" in it for g in sec for it in g["items"]))
-    args.gcount = (*count(gdata["main"]), count(gdata["cog"])[0])
-    return missing
+    return gtyp, (*count(gdata["main"]), count(gdata["cog"])[0])
+
+
+def compile_typst(typ, pdf):
+    subprocess.run(["typst", "compile", "--root", K.ROOT, typ, pdf], check=True)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("text")
+    ap.add_argument("pieces", nargs="*", metavar="PIECE",
+                    help="pieces to build, as NAME or text/NAME.txt (default: all)")
     ap.add_argument("--known", type=int, default=1000,
                     help="assume the reader knows the N most frequent lemmas (default 1000)")
     ap.add_argument("--repeat", type=int, default=3,
@@ -353,34 +400,46 @@ def main():
     ap.add_argument("--cognates", action="store_true", help="gloss international words too")
     ap.add_argument("--mark", choices=["underline", "none"], default="underline",
                     help="how glossed words are marked in the text")
-    ap.add_argument("--title", default="Девятнадцатый вѣкъ")
-    ap.add_argument("--running", default="Девятнадцатый вѣкъ")
-    ap.add_argument("--out", default=None, help="PDF to write (default build/NAME.pdf)")
+    ap.add_argument("--no-pdf", action="store_true",
+                    help="only analyse and report missing glosses; write no PDF")
     args = ap.parse_args()
-    name = os.path.splitext(os.path.basename(args.text))[0]
-    args.typ = os.path.join(K.ROOT, "build", name + ".typ")
-    args.out = args.out or os.path.join(K.ROOT, "build", name + ".pdf")
-    args.gtyp = os.path.join(K.ROOT, "build", name + "-glossary.typ")
-    args.gout = args.out[:-4] + "-glossary.pdf"
-    missing = build(args)
-    if missing:
-        print(f"{len(missing)} lemmas above rank 300 have no gloss yet:")
-        for lemma, (page, w) in sorted(missing.items(), key=lambda x: x[1]):
-            print(f"   p. {page}: {w} ({lemma}, rank {K.rank(lemma)})")
-    subprocess.run(["typst", "compile", "--root", K.ROOT, args.typ, args.out], check=True)
-    q = subprocess.run(["typst", "eval", "--root", K.ROOT, "--in", args.typ,
-                        "query(<page-stats>).map(it => it.value)"],
-                       check=True, capture_output=True, text=True)
-    stats = json.loads(q.stdout)
-    g = [s["glosses"] for s in stats]
-    print(f"wrote {args.out}: {len(stats)} text pages, {sum(g)} glosses "
-          f"(per page: min {min(g)}, max {max(g)}, mean {sum(g) / len(g):.1f})")
-    subprocess.run(["typst", "compile", "--root", K.ROOT, args.gtyp, args.gout], check=True)
-    pages = subprocess.run(["pdfinfo", args.gout], capture_output=True, text=True).stdout
+    all_pieces = pieces()
+    names = [n for n, _ in all_pieces]
+    todo = [os.path.basename(p).split(".")[0] for p in args.pieces] or names
+    for n in todo:
+        if n not in names:
+            sys.exit(f"unknown piece {n!r} (pieces: {', '.join(names)})")
+    vocab = []
+    for name, meta in all_pieces:
+        missing, occ = build(name, meta, args)
+        vocab += occ
+        if name not in todo:
+            continue
+        if missing:
+            print(f"{name}: {len(missing)} lemmas above rank 300 have no gloss yet:")
+            for lemma, (page, w) in sorted(missing.items(), key=lambda x: x[1]):
+                print(f"   p. {page}: {w} ({lemma}, rank {K.rank(lemma)})")
+        if args.no_pdf:
+            continue
+        typ = os.path.join(K.ROOT, "build", name + ".typ")
+        compile_typst(typ, typ[:-4] + ".pdf")
+        q = subprocess.run(["typst", "eval", "--root", K.ROOT, "--in", typ,
+                            "query(<page-stats>).map(it => it.value)"],
+                           check=True, capture_output=True, text=True)
+        stats = json.loads(q.stdout)
+        g = [s["glosses"] for s in stats]
+        print(f"wrote build/{name}.pdf: {len(stats)} text pages, {sum(g)} glosses "
+              f"(per page: min {min(g)}, max {max(g)}, mean {sum(g) / len(g):.1f})",
+              flush=True)
+    if args.no_pdf:
+        return
+    gtyp, (words, xr, cog) = write_glossary(vocab, all_pieces, args)
+    compile_typst(gtyp, gtyp[:-4] + ".pdf")
+    pages = subprocess.run(["pdfinfo", gtyp[:-4] + ".pdf"], capture_output=True,
+                           text=True).stdout
     pages = re.search(r"Pages:\s+(\d+)", pages).group(1)
-    words, xr, cog = args.gcount
-    print(f"wrote {args.gout}: {pages} pages, {words} words, {xr} cross-references, "
-          f"{cog} international words")
+    print(f"wrote build/glossary.pdf ({', '.join(names)}): {pages} pages, {words} words, "
+          f"{xr} cross-references, {cog} international words")
 
 
 if __name__ == "__main__":

@@ -9,9 +9,9 @@ lemma	gloss	flags
 #
 # Common words in special senses
 начало	principle; beginning	sense
-настоящий	present, current (not "real")	sense
+настоящий	present, current; real, genuine	sense
 минута	moment	sense
-лицо	person, individual (here not "face")	sense
+лицо	face; person, individual	sense
 дело	deed; practice, action; matter	sense
 являться	to appear; to be, present itself (as)	sense
 образ	manner, way; form, image	sense
@@ -100,7 +100,7 @@ lemma	gloss	flags
 порыв	impulse, burst
 безотчётный	unaccountable, instinctive
 пророческий	prophetic
-немногое	few (here: few people)
+немногое	a few things; few
 доступный	accessible
 вдохновение	inspiration
 определить	to define, determine
@@ -191,7 +191,7 @@ lemma	gloss	flags
 разногласный	discordant, conflicting
 встретить	to meet, encounter
 отголосок	echo
-противный	opposite, contrary (here not "nasty")	sense
+противный	opposite, contrary; (also) nasty	sense
 разнородный	heterogeneous, of different kinds
 подле	beside, next to	arch
 старое	the old	easy
@@ -447,7 +447,7 @@ lemma	gloss	flags
 соответствовать	to correspond (to)
 уравновешение	balancing, equalisation	arch
 развалины	ruins
-сведение	reduction, bringing together (here not "information")	sense
+сведение	reduction, bringing together; (also) information	sense
 крайность	extreme
 искусственно	artificially
 отыскать	to find, seek out
@@ -496,7 +496,7 @@ lemma	gloss	flags
 участие	participation; sympathy	sense
 сожаление	pity, regret
 забывать	to forget
-некогда	once, formerly (here not "no time")	sense
+некогда	once, formerly; (also) there is no time	sense
 шекспир	Shakespeare	name
 вольтер	Voltaire	name
 шиллер	Schiller	name
@@ -513,7 +513,7 @@ lemma	gloss	flags
 свойственный	characteristic (of), natural (to)
 пользоваться	to enjoy, make use of
 незаслуженный	undeserved
-счастливый	happy; here: fortunate, successful	sense
+счастливый	happy; fortunate, successful	sense
 неестественность	unnaturalness
 отвратительный	disgusting, repulsive
 картина	picture, scene
@@ -732,7 +732,7 @@ lemma	gloss	flags
 существо	being, creature
 разумный	rational, reasonable
 способный	capable
-художник	artist (here: sculptor)
+художник	artist
 пигмалион	Pygmalion	name
 одушевлённый	animated, brought to life
 статуя	statue	cog
@@ -777,7 +777,7 @@ lemma	gloss	flags
 желание	wish, desire
 ненависть	hatred
 согласный	in agreement, consistent
-посредственно	indirectly (here not "mediocrely")	sense
+посредственно	indirectly, at second hand; (also) mediocrely	sense
 признание	recognition, acknowledgement
 согласие	agreement, consensus
 благодетельный	beneficial, beneficent
@@ -1021,7 +1021,7 @@ lemma	gloss	flags
 германский	Germanic
 измениться	to change
 различно	variously, differently
-предстоять	to lie ahead; (here) to be available
+предстоять	to lie ahead, be in store; to be available
 угнетение	oppression
 иноплеменный	foreign (of another tribe)
 посредством	by means of
@@ -1198,7 +1198,7 @@ lemma	gloss	flags
 передать	to pass on, hand over
 приличный	suitable, appropriate	sense
 тогдашний	of that time
-видимо	visibly (here not "apparently")	sense
+видимо	visibly, evidently; apparently	sense
 принимать	to take, assume
 половина	half; middle	sense
 сфера	sphere	cog
@@ -1463,3 +1463,1593 @@ lemma	gloss	flags
 дорога	road, way
 государство	state
 данные	data, the given facts
+# --- Added for «О характерѣ просвѣщенія Европы» (1852). Ranks ≤ 1000:
+кто	who
+очень	very
+сейчас	now, at once
+глаз	eye
+тоже	also, too (but often = то же: the same)
+через	through, across; via
+дом	house, home
+страна	country, land
+голова	head
+конечно	of course, certainly
+понять	to understand, grasp
+получить	to receive, get
+второй	second
+ваш	your, yours
+женщина	woman
+оказаться	to turn out (to be), prove
+взять	to take
+почему	why
+вдруг	suddenly
+любить	to love
+выйти	to go out, come out
+много	much, many
+хороший	good (лучше: better)
+совсем	quite, entirely; (with a negation) not at all
+писать	to write
+война	war
+бог	God
+стоять	to stand
+книга	book
+возможность	possibility
+число	number
+всякий	every, any; all kinds of
+пора	time (съ тѣхъ поръ: since then)
+разный	various, different
+иной	other, different; some
+кроме	except, besides
+опять	again
+написать	to write
+основной	basic, fundamental
+мать	mother
+действие	action; effect
+оставаться	to remain, stay
+язык	language; tongue
+любовь	love
+лежать	to lie
+нельзя	one cannot, it is impossible
+школа	school
+подумать	to think
+среди	among, amid
+бывать	to happen, occur; to be (usually)
+назад	back, backwards (тому назадъ: ago)
+из-за	because of; from behind
+орган	organ
+прийтись	to have to (impers.); to fall to one's lot
+смерть	death
+задача	task, problem
+окно	window
+вести	to lead, conduct
+правительство	government
+семья	family
+огромный	huge, enormous
+давно	long ago; for a long time
+интерес	interest
+московский	Moscow (adj.)
+пытаться	to try
+готовый	ready
+чувствовать	to feel
+сердце	heart
+движение	movement, motion
+материал	material
+заниматься	to be engaged in, study
+слушать	to listen
+узнать	to learn, find out; to recognise
+план	plan
+основа	basis, foundation
+вполне	fully, completely
+брать	to take
+забыть	to forget
+впрочем	however, though
+срок	term, period
+приходить	to come
+крупный	large, major
+просить	to ask, request
+вспомнить	to remember, recall
+очередь	turn (въ свою очередь: in its turn)
+лес	forest, wood
+член	member; limb
+близкий	close, near
+количество	quantity
+похожий	similar, alike
+создание	creation
+шаг	step
+брат	brother
+лёгкий	light; easy (легче: easier)
+выходить	to go out, come out
+предложить	to offer, propose
+гражданин	citizen
+верить	to believe
+местный	local
+туда	there, thither
+размер	size, dimension
+кровь	blood
+класс	class
+пол	sex (обоихъ половъ: of both sexes); floor
+население	population
+двадцать	twenty
+случиться	to happen
+союз	alliance, union
+хозяин	host; master, owner
+страшный	terrible, fearful
+угол	corner
+способ	way, means, method
+возможно	possibly; it is possible
+детский	children's (дѣтская: nursery)
+объяснить	to explain
+единый	one, single, united
+определённый	definite, certain
+низкий	low (низший: lower)
+песня	song
+море	sea
+странный	strange
+весьма	very, highly
+какой-нибудь	some, any
+входить	to enter, go in
+легко	easily
+анализ	analysis	cog
+бумага	paper
+вместо	instead of
+касаться	to touch; to concern
+вокруг	around
+название	name, title
+малый	small
+обычный	usual, ordinary
+кричать	to shout, cry out
+пространство	space
+знание	knowledge
+сюда	here, hither
+предлагать	to offer, propose
+руководство	guidance, leadership
+вовсе	quite; (with a negation) not at all
+сообщить	to communicate, impart
+линия	line
+папа	Pope (also: dad)
+петь	to sing
+дочь	daughter
+принести	to bring
+грудь	breast, chest
+возникать	to arise, emerge
+страх	fear
+что-нибудь	something, anything
+радость	joy
+помогать	to help
+возникнуть	to arise, emerge
+знакомый	familiar, known; acquaintance
+нынешний	present, present-day
+знаменитый	famous
+потерять	to lose
+вчера	yesterday
+хозяйство	economy; household
+воля	will; freedom
+возвращаться	to return
+снег	snow
+обнаружить	to reveal, disclose
+постоянно	constantly
+почувствовать	to feel, sense
+золотой	golden
+желать	to wish
+ожидать	to expect, await
+городской	urban, town (adj.)
+выбор	choice
+итог	sum, result
+любимый	beloved, favourite
+западный	western
+быстрый	quick, fast
+# Ranks 1000–4000:
+личность	personality, person, individual
+гора	mountain (Святая Гора: Mount Athos)
+построить	to build, construct
+удовольствие	pleasure
+слеза	tear
+значительный	significant, considerable
+учитель	teacher
+принадлежать	to belong
+боль	pain
+участвовать	to take part
+корабль	ship
+спокойно	calmly
+частность	detail, particular
+профессор	professor
+прошлое	the past
+враг	enemy
+направить	to direct
+собрание	collection; gathering, assembly
+болезнь	illness
+попытка	attempt
+невозможно	impossible
+бить	to beat, strike (бить себя въ грудь: to beat one's breast)
+тихий	quiet, calm
+обещать	to promise
+встречаться	to occur, be found; to meet
+тридцать	thirty
+напоминать	to remind of, recall
+сеть	net, network
+тёплый	warm
+семь	seven
+стекло	glass; pane
+высота	height
+женский	female, women's
+механизм	mechanism	cog
+божий	God's, divine
+способность	ability, faculty, capacity
+разумеется	of course
+исполнение	fulfilment, execution
+обращаться	to turn (into); to be in circulation
+рождение	birth
+железный	iron (adj.)
+горячий	hot; ardent, fervent
+свойство	property, quality
+животное	animal
+опасный	dangerous
+разговаривать	to converse, talk
+правильно	correctly; regularly
+растение	plant
+университет	university	cog
+поздно	late
+правильный	correct; regular, orderly
+занятие	occupation, pursuit
+заставить	to compel, make (someone do)
+согласно	in accordance (with); harmoniously
+резко	sharply
+умный	clever, intelligent
+светлый	bright, light
+отделение	separation; (Church) schism
+верный	faithful, true; correct
+вздохнуть	to sigh; to breathe
+юридический	juridical, legal
+родина	homeland
+собственность	property, ownership
+четвёртый	fourth
+понятно	understandably; it is clear
+обратить	to turn; to convert
+двигаться	to move
+понимание	understanding
+здоровый	healthy, sound
+держаться	to hold (on), keep to
+вырасти	to grow (up)
+отсюда	from here; hence
+нечто	something
+честь	honour
+падать	to fall
+сотня	a hundred (семи сотъ лѣтъ: seven hundred years)
+спокойный	calm, tranquil
+лестница	ladder, staircase
+сухой	dry
+строить	to build
+сложиться	to take shape, be formed
+оставлять	to leave
+свежий	fresh
+обязанность	duty, obligation
+организм	organism	cog
+случайно	by chance, accidentally
+ученик	pupil, disciple
+том	volume
+замечать	to notice, observe
+жертва	sacrifice; victim
+назначить	to appoint, assign
+сохранить	to preserve, keep
+спор	dispute, argument
+признак	sign, mark
+странно	strangely; it is strange
+заключение	conclusion
+восток	east; the East
+постановление	decree, ordinance
+слой	layer, stratum (высшіе слои общества: upper classes)
+перевод	translation
+оттуда	from there
+мимо	past, by
+поддерживать	to support, maintain
+следить	to follow, watch
+тишина	silence, quiet
+требоваться	to be required
+полезный	useful
+собирать	to gather, collect
+скажем	let us say
+делаться	to become; to be done
+смех	laughter
+домашний	domestic, home (adj.)
+назначение	purpose, destination; appointment
+послать	to send
+стакан	glass, tumbler
+понятный	understandable, clear
+удивительный	astonishing, wonderful
+мёртвый	dead
+пятый	fifth
+захотеть	to want, wish
+совместный	joint, common
+академия	academy	cog
+семейный	family (adj.), domestic
+увеличение	increase
+обед	dinner, midday meal
+природный	natural, innate
+навсегда	for ever
+категория	category	cog
+православный	Orthodox
+исходить	to proceed, come from
+издание	edition, publication
+колесо	wheel
+опасность	danger
+воздействие	influence, effect
+прекрасно	beautifully, excellently
+познакомиться	to become acquainted (with)
+нож	knife
+полёт	flight
+страсть	passion
+соседний	neighbouring
+психологический	psychological	cog
+испытание	trial, test
+формула	formula	cog
+приносить	to bring
+платье	dress, clothes
+помимо	apart from, besides; independently of
+восточный	eastern
+общение	communion, intercourse, contact
+порог	threshold
+обращение	treatment, dealing; conversion
+оценить	to appreciate, assess
+памятник	monument; (written) record
+наблюдение	observation
+проводиться	to be drawn, carried out
+буква	letter (of the alphabet)
+видный	visible; prominent
+лечь	to lie down; to settle, fall (on)
+резкий	sharp, harsh
+строгий	strict, severe
+строго	strictly
+выпуск	issue, instalment
+многочисленный	numerous
+определяться	to be determined, defined
+приняться	to set about (приняться за дѣло: to get down to work)
+замок	castle (за́мокъ); lock (замо́къ)
+театральный	theatrical
+дворец	palace
+забота	care, concern
+воздушный	airy, aerial
+областной	regional, provincial
+кольцо	ring, link
+воспитание	upbringing, education
+дым	smoke
+величина	magnitude, size
+совесть	conscience
+глубоко	deeply
+земной	earthly
+господь	the Lord
+неизвестный	unknown
+библиотека	library
+выразить	to express
+конструкция	construction	cog
+изучать	to study
+обращать	to turn (обращать вниманіе: to pay attention)
+восторг	rapture, ecstasy
+поддержать	to support
+король	king
+школьный	school (adj.); scholastic
+жизненный	vital, of life
+признаться	to confess, admit
+несчастный	unhappy, unfortunate
+тенденция	tendency	cog
+монастырь	monastery
+пустить	to let go, let in; to put into
+указывать	to point to, indicate
+пыль	dust
+довольный	satisfied, content
+спорить	to argue, dispute
+указание	indication, reference
+изображение	image, representation
+переходить	to pass, go over
+строка	line (of writing)
+молитва	prayer
+сохраниться	to be preserved, survive
+вынести	to carry out; to endure
+лишить	to deprive
+тайный	secret
+тревога	alarm, anxiety
+напряжение	tension, strain
+отличный	different, distinct (отъ: from); excellent
+логика	logic	cog
+путём	by way of, by means of
+ведущий	leading
+ограничение	limitation
+поразить	to strike, astonish
+готовность	readiness
+старинный	ancient, old
+осуществление	realisation, carrying out
+непонятный	incomprehensible
+бесконечный	endless, infinite
+преимущество	advantage, superiority
+относительно	relatively; concerning
+убедиться	to become convinced
+незнакомый	unfamiliar, unknown
+склад	cast, make-up (складъ ума: cast of mind)
+сохранение	preservation
+учение	teaching, doctrine
+признавать	to recognise, acknowledge
+символ	symbol	cog
+покрыть	to cover
+предпочитать	to prefer
+решаться	to decide, make up one's mind
+исключить	to exclude
+церковный	church (adj.), ecclesiastical
+нужда	need, want
+собор	(Church) council; cathedral
+владеть	to possess, own
+самостоятельный	independent
+спасение	salvation
+проявление	manifestation
+заложить	to lay (down)
+совершать	to accomplish, perform
+холод	cold, coldness
+крутой	steep, abrupt
+нередко	not infrequently, often
+обыкновенный	ordinary, usual
+вынужденный	compelled, forced
+построение	construction, structure
+путешествие	journey
+мгновенно	instantly
+орден	(religious or knightly) order
+уважать	to respect
+крестьянин	peasant
+хранить	to keep, preserve
+существенно	essentially
+шестой	sixth
+завести	to establish, introduce
+деятель	agent, actor, figure
+приближаться	to approach
+вступать	to enter (into)
+сохранять	to preserve, keep
+радостно	joyfully
+душевный	of the soul, inner, spiritual
+жалоба	complaint
+приобретать	to acquire
+сложить	to put together; to lay down
+страдание	suffering
+пища	food
+башня	tower
+довести	to bring, lead (to)
+умение	skill, ability
+намерение	intention
+защитить	to protect, defend
+исполнить	to fulfil, carry out
+подвиг	feat, exploit; ascetic struggle
+управлять	to govern, rule
+законодательный	legislative
+внук	grandson (внуки: descendants)
+непосредственный	direct, immediate
+сочетание	combination, union
+богатство	wealth, riches
+уважаемый	respected
+молиться	to pray
+сперва	at first
+цветной	coloured
+свидание	meeting
+отдельно	separately
+блестящий	brilliant, shining
+гордость	pride
+рукопись	manuscript
+придавать	to give, lend (significance)
+соотношение	correlation, relationship
+успешный	successful
+благородный	noble
+вечно	eternally
+осуществить	to realise, accomplish
+отозваться	to respond
+явный	evident, obvious
+сопровождать	to accompany
+тяжесть	weight, burden
+замена	replacement, substitute
+выставить	to put forward, display
+напечатать	to print, publish
+строение	structure, make-up
+архив	archive
+призвать	to call, summon
+коротко	briefly
+утратить	to lose
+пребывание	stay, sojourn; abiding
+награда	reward
+сплошной	continuous, unbroken
+маска	mask
+великолепный	magnificent
+незаметно	imperceptibly
+невидимый	invisible
+слабость	weakness
+опираться	to lean on, rest on
+вселенная	universe
+беседовать	to converse, talk
+изба	peasant hut, cottage
+небесный	heavenly
+отдохнуть	to rest
+натура	nature
+нынче	now, nowadays; today
+невольно	involuntarily
+окружить	to surround
+спасать	to save
+ветвь	branch
+гордиться	to be proud (of)
+пустота	emptiness, void
+пугать	to frighten
+избежать	to avoid
+объясняться	to be explained
+скрыть	to hide, conceal
+уголок	corner, nook
+бытовой	of everyday life, of the way of life
+орудие	instrument, tool
+храниться	to be kept, preserved
+оригинальный	original	cog
+вырваться	to break free, escape
+издать	to publish
+помешать	to hinder, prevent
+свободно	freely
+вероятность	probability (по вѣроятности: probably)
+обмануть	to deceive
+почётный	honourable, place of honour
+правительственный	governmental
+ошибиться	to be mistaken
+ложь	lie, falsehood
+улучшение	improvement
+выражаться	to be expressed
+прощать	to forgive, pardon
+стесняться	to feel constrained, be shy
+вред	harm
+кафедра	(university) chair, lectern
+занятый	busy, occupied (with)
+кругом	around
+семейство	family
+устроиться	to be arranged, settle
+громадный	huge
+сборник	collection, miscellany
+размышление	reflection, meditation
+среднее	middle; middle (estate, class)
+кончаться	to end
+чистота	purity
+крепость	fortress; strength, firmness
+расположение	disposition, inclination
+охотно	willingly
+разглядеть	to make out, discern
+предок	ancestor
+торжество	triumph
+предположение	supposition, conjecture
+видать	to see
+железо	iron
+прогресс	progress	cog
+гениальный	of genius, brilliant	cog
+грозный	terrible, menacing
+ломать	to break
+уничтожение	destruction, abolition
+разделять	to share; to divide
+недовольный	dissatisfied
+коснуться	to touch (on)
+исход	outcome, way out
+# Ranks 4000–12000:
+уступать	to yield, give way; to be inferior (to)
+нападение	attack
+оторвать	to tear off, tear away
+бурный	stormy, turbulent
+лишение	deprivation
+заботиться	to care (about), concern oneself
+общественность	social order, social life, community
+прислушиваться	to listen (closely) to
+видение	vision
+общежитие	communal life, social life
+рассуждение	reasoning, discourse
+рождаться	to be born, arise
+разрушение	destruction
+насилие	violence, force
+сбросить	to throw off
+близость	nearness, closeness
+сосуд	vessel
+расширить	to widen, extend
+бросаться	to rush, throw oneself
+разбудить	to wake, awaken
+удержаться	to hold on, keep oneself
+недолго	not long
+опора	support, mainstay
+сохраняться	to be preserved
+формальный	formal	cog
+девятый	ninth
+устанавливаться	to be established
+неудача	failure
+намёк	hint, allusion
+колебание	wavering, hesitation; oscillation
+подчиняться	to submit, be subordinate
+поражать	to strike, amaze
+одинаково	equally, alike
+сравнивать	to compare
+драгоценный	precious
+звон	ringing, clinking
+препятствие	obstacle
+придать	to give, lend
+осторожный	careful, cautious
+разделение	division
+упражнение	exercise
+внешность	outward appearance, exterior
+гостиная	drawing room, salon
+обширный	vast, extensive
+вследствие	in consequence of, owing to
+решительный	decisive, resolute
+бесконечно	endlessly, infinitely
+прочный	firm, durable
+раздражать	to irritate, excite
+увеличиваться	to increase
+направлять	to direct
+сводить	to bring together; to reduce (to)
+сравнительно	comparatively
+украсить	to adorn
+взор	gaze, look
+беречь	to guard, take care of
+плотно	tightly, closely
+хитрый	cunning, artful
+зависть	envy
+вечность	eternity
+племя	tribe, people
+привлекательный	attractive
+неожиданность	unexpectedness, suddenness
+зрелище	spectacle, sight
+монах	monk
+мысленно	mentally, in thought
+нить	thread
+угрожать	to threaten
+слепой	blind
+непрерывный	continuous, unbroken
+уменьшение	decrease
+употреблять	to use, employ
+стройный	harmonious, well-ordered
+израильский	of Israel, Israelite
+установленный	established, laid down
+община	(village) commune, community
+осудить	to condemn
+рациональный	rational	cog
+оторваться	to break away, come off
+воспитывать	to bring up, educate
+парижский	Parisian
+поддаваться	to yield, give in (to)
+удерживать	to hold back, retain
+наружный	outward, external
+выгода	advantage, profit
+арабский	Arab, Arabic
+средневековый	medieval
+прибавить	to add
+спокойствие	calm, tranquillity
+залог	pledge, guarantee
+передовой	advanced, foremost
+струя	stream, current
+мужество	courage
+обнимать	to embrace
+упорно	stubbornly, persistently
+здешний	local, of this place
+производительность	productivity, productive power
+плоскость	plane, flat surface
+творение	creation, work
+гипотеза	hypothesis	cog
+добыть	to obtain, acquire
+крестьянский	peasant (adj.)
+шумный	noisy
+болезненный	sickly, morbid, painful
+образовательный	educational, formative
+перевернуть	to overturn
+украшение	adornment
+физически	physically	cog
+относительный	relative
+разноцветный	many-coloured
+увеличивать	to increase
+обман	deception
+предварительно	beforehand, previously
+рыцарь	knight
+неподвижный	motionless, immobile
+заработок	earnings
+подвергаться	to be subjected (to)
+бедность	poverty
+повреждение	damage, corruption
+разбирать	to examine, analyse
+совершенство	perfection
+упоминать	to mention
+бесполезный	useless
+трезвый	sober
+повредить	to harm, damage
+сочувствие	sympathy
+служение	service, ministry
+физиономия	physiognomy, (distinctive) look	cog
+прикрывать	to cover, screen
+укрепить	to strengthen
+сдаваться	to surrender (мнѣ сдается: it seems to me)
+употребление	use, usage
+нрав	disposition, temper (нравы: manners, customs)
+случайность	chance, accident
+отличать	to distinguish
+внутрь	inside, inwards
+довод	argument
+завоевать	to conquer
+перемещение	shifting, displacement
+православие	Orthodoxy
+го	(ending of a number: 19-го)	skip
+ничего	nothing; (it's) all right
+очаг	hearth
+изумление	amazement
+гражданство	citizenship; civil life
+ясность	clarity
+вмешаться	to interfere, intervene
+составление	compilation, composition
+высказаться	to speak out, express oneself fully
+поляк	Pole
+формально	formally	cog
+добровольный	voluntary
+латинский	Latin
+недовольство	discontent
+недоступный	inaccessible
+познакомить	to acquaint
+равенство	equality
+сознавать	to be conscious of, realise
+заменять	to replace
+препятствовать	to hinder
+сознательный	conscious
+страстный	passionate
+мрак	darkness, gloom
+ответный	answering; (here) fitting, apposite
+удобство	convenience, comfort
+неудачный	unsuccessful
+блаженный	blessed (блаженный Августинъ: St Augustine)
+колокол	bell
+справедливо	justly, rightly
+дева	maiden; the Virgin
+изобрести	to invent
+отвергнуть	to reject
+писание	writing, scripture
+теряться	to be lost
+толкование	interpretation
+возвратиться	to return
+роскошь	luxury
+экономия	economy	cog
+разрез	cut, incision
+вертеться	to turn, spin
+заблуждение	error, delusion
+излишний	superfluous
+смущать	to trouble, perplex
+удивлять	to surprise
+безумие	madness, folly
+ограничивать	to limit, restrict
+подчинённый	subordinate, subject
+табличка	table, chart
+оправдываться	to be justified
+призрак	phantom, spectre
+тревожить	to disturb, trouble
+подчинить	to subordinate, subject
+увлечь	to carry away, captivate
+братец	brother (братцы: lads, friends)
+итальянец	Italian
+предвидеть	to foresee
+чувствительный	sensitive, perceptible
+добровольно	voluntarily
+тусклый	dim, dull
+презрение	contempt
+увлечься	to be carried away
+отразиться	to be reflected
+уменьшаться	to decrease
+притом	besides, moreover
+символический	symbolic	cog
+живо	vividly
+замкнутый	closed, self-contained
+неподвижно	motionlessly
+житейский	worldly, everyday
+извиняться	to be excused; to apologise
+низ	bottom, lower part (съ верху въ низъ: from top to bottom)
+оправдывать	to justify
+проповедь	sermon, preaching
+слияние	merging, fusion
+бесчисленный	countless
+выраженный	expressed
+смешанный	mixed
+связываться	to be connected
+отрываться	to come off, break away
+сливаться	to merge
+вообразить	to imagine
+старина	olden times, antiquity
+погибший	lost, perished
+пристрастие	partiality, predilection
+разрешаться	to be resolved
+благодать	grace (divine)
+порок	vice
+произвол	arbitrariness, wilfulness
+предлог	pretext; preposition
+литься	to flow, pour
+выслать	to send out, banish
+противодействие	counteraction, resistance
+европеец	European
+заведомо	knowingly, avowedly
+избыток	excess, abundance
+облегчить	to ease, lighten
+тонкость	subtlety, fineness
+усвоить	to adopt, assimilate
+забытый	forgotten
+законность	legality, lawfulness
+тощий	lean, meagre
+достойно	worthily (достойно замѣчанія: worthy of note)
+незаметный	imperceptible
+подлый	base, mean
+правитель	ruler
+склонность	inclination
+университетский	university (adj.)
+бесконечность	infinity
+древность	antiquity
+преобладать	to predominate
+телесный	bodily, corporeal
+издеваться	to mock
+католический	Catholic
+комфорт	comfort	cog
+разбор	analysis, examination
+наблюдательный	observant
+мощи	(saint's) relics
+отнимать	to take away
+предатель	traitor
+разновидность	variety, variant
+таиться	to lie hidden
+укреплять	to strengthen
+воображать	to imagine
+возвышаться	to rise (above), tower
+мыслитель	thinker
+напряжённость	tension, intensity
+усиливать	to strengthen, intensify
+обаяние	charm, spell
+опрокинуть	to overturn
+чуткий	sensitive, keen
+хитрость	cunning, ruse
+императорский	imperial
+опередить	to outstrip, get ahead of
+тот-то	(въ томъ-то и: precisely in that)
+боярин	boyar, nobleman
+достояние	property, possession
+кланяться	to bow
+неважный	unimportant
+отвергать	to reject
+сломаться	to break
+утверждаться	to be established, take root
+оживиться	to revive, become animated
+безразличный	indifferent
+отдаваться	to give oneself up (to); to be handed over
+смешать	to mix; to confuse
+отдельность	separateness, isolation
+азиатский	Asiatic
+упорный	stubborn, persistent
+переделать	to remake, alter
+зараза	infection, contagion
+раскрыться	to open, be revealed
+воскреснуть	to rise again, revive
+подражать	to imitate
+взойти	to rise, ascend
+проложить	to lay, open (a road)
+распространять	to spread
+блаженство	bliss
+божество	deity
+дружина	(prince's) retinue, druzhina
+цельный	whole, integral, undivided
+балтийский	Baltic
+гнилой	rotten
+обрадовать	to gladden
+отвлечь	to abstract; to distract (отвлеченный: abstract)
+богословский	theological
+ненавистный	hateful
+второе	the second (thing)
+отсек	compartment
+торжествовать	to triumph
+испугать	to frighten
+разочаровать	to disappoint, disillusion
+вселенский	ecumenical, universal
+общепринятый	generally accepted
+подверженный	subject (to), liable (to)
+послушный	obedient
+самосознание	self-consciousness, self-awareness
+раскол	schism
+святыня	holy thing, sanctuary
+буквальный	literal
+изгнать	to banish, expel
+раскрытие	disclosure, unfolding
+теорема	theorem	cog
+удивлённый	surprised
+выписка	extract, excerpt
+сокращать	to shorten, reduce
+изгиб	bend, turn; (fig.) recess
+изумительный	amazing
+приписывать	to ascribe
+государственность	statehood, state order
+односторонний	one-sided
+смирение	humility
+труженик	toiler, labourer
+восходить	to ascend; to go back (to)
+добродетель	virtue
+затруднение	difficulty
+ослабление	weakening
+преемник	successor
+пропитать	to saturate, imbue
+распасться	to fall apart
+светильник	lamp, light
+возводить	to raise, elevate
+употребить	to use
+возвышенный	elevated, lofty
+завоевание	conquest
+зрелость	maturity
+круговой	circular
+ласкать	to caress, flatter
+обогнать	to overtake, outstrip
+пожертвовать	to sacrifice
+смешаться	to mix, mingle
+строгость	strictness, severity
+примирение	reconciliation
+разграничение	demarcation, delimitation
+теплота	warmth
+безграничный	boundless
+вековой	age-old, centuries-old
+однородный	homogeneous
+персидский	Persian
+подчиниться	to submit
+рассудок	reason, (discursive) understanding
+выдумывать	to invent, make up
+знатный	noble, distinguished
+кровля	roof
+придворный	court (adj.), courtier
+богослов	theologian
+нарушаться	to be broken, disturbed
+окончиться	to end
+первобытный	primitive, primordial, original
+поселить	to settle
+посему	therefore, hence
+присоединяться	to join
+забвение	oblivion
+земский	of the land, provincial, zemstvo
+трактат	treatise; treaty
+увлекать	to carry away
+угодный	pleasing (угодно: it pleases, one likes)
+исчисление	enumeration, calculation
+познавательный	cognitive
+покрывало	veil, cover
+поневоле	willy-nilly, of necessity
+созерцание	contemplation
+сословие	estate, social class
+уклоняться	to deviate, turn aside
+утвердиться	to become established
+вражда	enmity
+беспокойный	restless, uneasy
+прибавлять	to add
+процветание	flourishing, prosperity
+святость	holiness, sanctity
+ударять	to strike
+помещик	landowner
+заглушить	to drown, stifle
+католик	Catholic
+побуждение	motive, impulse
+размножение	multiplication, proliferation
+упадок	decline, decay
+довольствоваться	to be content (with)
+наравне	on a level (with), equally
+неспособность	inability, incapacity
+постигать	to comprehend
+пробуждение	awakening
+бич	scourge
+богословие	theology
+остриё	point, edge
+очищение	purification
+повсеместно	everywhere
+равняться	to equal; to measure oneself (against)
+сочувственно	sympathetically
+немногие	few, a few
+непримиримый	irreconcilable
+припоминать	to recall
+пуститься	to set out, launch into
+исказить	to distort
+мистика	mysticism	cog
+отделиться	to separate, split off
+полушарие	hemisphere
+умиление	tender emotion, contrition
+# Ranks above 12000:
+неминуемо	inevitably
+обогатить	to enrich
+оживить	to revive, animate
+сознаться	to confess, admit
+спутница	(female) companion
+уклониться	to deviate, turn aside
+непроницаемый	impenetrable
+подложить	to lay under, put beneath
+угнетать	to oppress
+всесторонний	all-round, comprehensive
+изучаться	to be studied
+истекать	to flow out, proceed (from)
+поучительный	instructive
+формальность	formality, formalism	cog
+цениться	to be valued
+добродушно	good-naturedly
+изобретать	to invent
+напрячь	to strain, tense (напряженный: intense)
+согражданин	fellow citizen
+сцепление	concatenation, linking, chain
+зародыш	germ, embryo
+метафизический	metaphysical	cog
+молитвенный	prayerful, of prayer
+разделиться	to divide, split
+усердие	zeal, fervour
+княжеский	princely
+отыскивать	to seek out
+пишущий	writing (пишущій эти строки: the present writer)
+прихоть	whim, caprice
+прямая	straight line
+сковать	to forge together; to fetter
+бескорыстный	disinterested, unselfish
+взаимно	mutually
+взятие	capture, taking
+преобладание	predominance
+разность	difference
+рыцарский	knightly, chivalrous
+мирской	worldly, secular, lay
+монашеский	monastic
+неминуемый	inevitable
+основательный	well-founded, thorough
+поклонение	worship
+родимый	native, dear
+архиерей	bishop, prelate
+грамматический	grammatical
+завидный	enviable
+разрозненный	scattered, disconnected
+расколоть	to split
+углубиться	to go deep (into), become absorbed
+усовершенствование	improvement, perfecting
+воздвигнуть	to erect, raise
+всеобъемлющий	all-embracing
+записываться	to be written down
+пресвятой	most holy
+искусно	skilfully
+ограниченность	narrowness, limitation
+порождение	product, offspring
+приверженность	attachment, devotion
+притязание	claim, pretension
+противиться	to resist, oppose
+уяснить	to make clear (to oneself)
+возвышение	elevation, rise
+изящно	elegantly
+народность	nationality, national character
+опровержение	refutation
+ослепить	to blind
+переписываться	to be copied
+переступать	to step over, cross
+упоение	rapture, intoxication
+воззрение	view, outlook
+поместье	estate
+воспитываться	to be brought up
+недосягаемый	unattainable
+расцветать	to blossom, flourish
+утомить	to tire, weary
+надменный	haughty, arrogant
+перестановка	rearrangement, transposition
+смешиваться	to mingle; to be confused
+согреть	to warm
+сберечь	to preserve, save
+удерживаться	to be retained, keep (from)
+уклонение	deviation
+беспрепятственно	unhindered, freely
+возрастание	growth, increase
+ересь	heresy
+заслонять	to screen, obscure
+искание	search, seeking
+несущественный	inessential
+поутру	in the morning
+сплести	to weave, plait
+успокоение	calming, peace
+вникнуть	to go into, examine closely
+дымный	smoky
+запутать	to entangle
+любезность	amiability, courtesy
+неоспоримый	indisputable
+перестроить	to rebuild, reconstruct
+суетливый	fussy, bustling
+тяготеть	to weigh (on); to gravitate (to)
+глушь	backwoods, wilds (въ глуши: in the depths)
+логически	logically	cog
+слепота	blindness
+улучшаться	to improve
+обманчивый	deceptive
+очевидность	obviousness, evidence
+преимущественный	preferential, predominant
+утомительный	tiring, tedious
+бессознательно	unconsciously
+изнеможение	exhaustion
+искажать	to distort
+крепнуть	to grow strong
+смиренно	humbly
+воинственный	warlike
+заразиться	to be infected
+притягательный	attractive (притягательное средоточіе: centre of attraction)
+разливаться	to pour out, spread
+сполна	in full
+цельность	wholeness, integrity
+безнадёжность	hopelessness
+непосредственность	immediacy, directness
+тревожность	anxiety, restlessness
+честолюбие	ambition
+лохмотья	rags
+наклонность	inclination, tendency
+переработать	to rework, remould
+бесчувственный	unfeeling, insensible
+внушение	suggestion, inspiration
+диалектический	dialectical	cog
+исконный	age-old, primordial
+неудовлетворительный	unsatisfactory
+обличать	to expose, denounce; to reveal
+преувеличить	to exaggerate
+разумение	understanding, comprehension
+расслабить	to weaken, enervate
+гнёт	yoke, oppression
+догмат	dogma	cog
+зажигаться	to be kindled
+княжество	principality
+единодушный	unanimous
+излишество	excess
+неудивительный	not surprising
+представительница	representative (fem.)
+самоуверенность	self-assurance
+сознаваться	to be acknowledged, be recognised
+умышленный	deliberate
+значительность	significance
+пришествие	coming, advent
+индейский	Indian
+красноречивый	eloquent
+принудить	to compel, force
+сирийский	Syrian
+созревать	to ripen, mature
+сомкнуть	to close, join together
+завоеватель	conqueror
+оживлять	to animate, enliven
+позволение	permission
+уничтожаться	to be destroyed, abolished
+шотландец	Scot
+безмятежно	serenely, undisturbed
+боярский	boyar (adj.)
+гармонический	harmonious	cog
+неудержимый	irrepressible
+патриархат	patriarchate
+пировать	to feast
+племенной	tribal
+реалист	realist	cog
+сливать	to merge, fuse
+умножить	to multiply, increase
+александрийский	Alexandrian
+исключительность	exclusiveness, exclusivity
+преждевременно	prematurely
+распорядитель	steward, director
+рациональность	rationality	cog
+верование	belief
+небезопасный	not without danger
+обязательность	binding force, obligatoriness
+возвышать	to raise, elevate
+налагать	to impose
+наружность	outward appearance, exterior
+обетованный	promised (земля обѣтованная: the Promised Land)
+ограждать	to protect, fence
+охлаждать	to cool
+подразделяться	to be subdivided
+проистекать	to stem, result (from)
+умозаключение	inference, conclusion
+юродивый	holy fool
+переслать	to send on, forward
+просветлённый	enlightened, illumined
+раздвоение	division in two, split, duality
+распускаться	to unfold, blossom
+благочестие	piety
+заколдованный	enchanted, bewitched
+неисчислимый	countless
+неодолимый	insuperable
+повеять	to blow, waft
+смертоносный	deadly
+требовательность	exactingness
+чернь	rabble, common people
+благоговейно	reverently
+венгр	Hungarian
+воплощаться	to be embodied
+неверующий	unbelieving, unbeliever
+несбыточный	unrealisable
+отрешённый	detached, abstracted
+расслаблять	to weaken, enervate
+самолюбивый	proud, self-regarding
+уединённый	solitary, secluded
+варварство	barbarism
+мешаться	to mingle; to interfere
+необозримый	immense, boundless
+нередкий	not infrequent
+нравственно	morally
+правомерный	legitimate, lawful
+разительный	striking
+сословный	of the estates, class (adj.)
+утеха	comfort, consolation; pleasure
+чужое	what is foreign, another's
+добросовестность	conscientiousness
+калейдоскоп	kaleidoscope	cog
+перенимать	to adopt, imitate
+предаться	to give oneself up (to)
+приписываться	to be ascribed
+добывание	getting, procuring
+живительный	life-giving
+кабинетный	study (adj.), armchair, closet
+оживляться	to come to life
+оцепить	to cordon off, enclose
+покинутый	abandoned
+покорение	conquest, subjugation
+покориться	to submit
+правомерность	legitimacy, lawfulness
+проникаться	to be imbued, filled (with)
+смышлёный	quick-witted, bright
+сокровищница	treasury, storehouse
+безрассудный	reckless, unreasoning
+богослужебный	liturgical
+самодовольство	self-satisfaction, complacency
+сочувственный	sympathetic
+замечаться	to be noticed, be observed
+любознательность	curiosity, inquisitiveness
+предубеждение	prejudice
+самомнение	conceit, self-opinion
+совестливый	conscientious
+стеснительный	constraining, oppressive
+уродовать	to disfigure, mutilate
+восполнять	to fill in, make up for
+двоякий	twofold, double
+константинопольский	of Constantinople
+самодовольно	complacently
+эгоистический	egoistic	cog
+изгнанник	exile
+костёл	(Catholic) church
+неубедительный	unconvincing
+отдалиться	to move away, become remote
+принадлежащий	belonging
+разумность	reasonableness, rationality (in Kireyevsky: reason as a whole)
+судилище	tribunal
+всемогущество	omnipotence
+доныне	until now, to this day
+преднамеренный	premeditated, deliberate
+салонный	salon (adj.), drawing-room
+учёность	learning, erudition
+аравийский	Arabian
+дозреть	to ripen fully
+досказать	to finish saying
+избегнуть	to avoid, escape
+незыблемость	stability, steadfastness
+пустынь	hermitage
+созерцательный	contemplative
+утолять	to quench, satisfy
+чистилище	purgatory
+вразумить	to bring to reason, enlighten
+глубокомысленно	profoundly
+евхаристия	Eucharist
+обворожительный	enchanting
+обмануться	to be deceived
+папский	papal
+полтораста	a hundred and fifty
+преследоваться	to be persecuted
+прибавление	addition
+самопознание	self-knowledge
+сладостно	sweetly
+сомкнутый	closed
+театральность	theatricality
+геройский	heroic
+необдуманный	unpremeditated, impulsive
+основывать	to found, base
+отживший	obsolete, outlived
+приготовлять	to prepare
+разлагать	to decompose, break down
+расселить	to settle, distribute
+саморазвитие	self-development
+слепнуть	to go blind
+страстность	passion, ardour
+боязливый	timid, fearful
+единообразный	uniform
+завлечь	to lure, entice
+парча	brocade
+рассудочный	rationalistic, of the (discursive) reason
+расточать	to lavish, squander
+связный	coherent, connected
+алхимия	alchemy	cog
+астрология	astrology	cog
+безмятежность	serenity
+всепоглощающий	all-absorbing
+выточить	to turn, sharpen (on a lathe)
+гниение	decay, rotting
+накликать	to call down, bring on
+порицать	to censure, blame
+слагаться	to be composed, take shape
+сродниться	to become intimately bound (with)
+счастие	happiness (= счастье)
+возделывать	to cultivate
+вытесняться	to be ousted
+неразделимый	indivisible
+несоразмерный	disproportionate
+нечувствительный	insensible, imperceptible
+обольщение	seduction, temptation
+оканчивать	to finish, complete
+безотчётно	unaccountably, instinctively
+беспристрастно	impartially
+благовидный	specious, plausible
+вменять	to impute (вмѣнять въ обязанность: to make a duty of)
+главенство	supremacy, primacy
+докончить	to finish
+жизненность	vitality
+мученичество	martyrdom
+незаконность	illegitimacy, unlawfulness
+облекать	to clothe, invest
+опытность	experience
+ослепление	blindness, infatuation
+привиться	to take root, be grafted
+раздвоенность	dividedness, duality
+самозабвение	self-forgetfulness
+самонадеянность	self-confidence, presumption
+соразмерность	proportionality
+сочиняться	to be composed
+философствование	philosophising	cog
+безбожие	godlessness, atheism
+благолепие	splendour, beauty (of worship)
+ложность	falseness
+неотвязный	persistent, importunate
+несходство	dissimilarity
+отпадение	falling away, apostasy
+отыскание	finding, discovery
+преднамеренно	deliberately
+расщеплять	to split
+самородный	native, indigenous
+связность	coherence, connectedness
+сосредоточивать	to concentrate
+беспрестанный	incessant
+благовест	ringing of church bells
+искаться	to be sought
+испытующий	searching, probing
+оборачивать	to turn
+силлогизм	syllogism	cog
+схоластический	scholastic	cog
+угнести	to oppress (угнетенный: oppressed)
+церква	church (= церковь)
+юрисконсульт	jurist, legal expert
+недозрелый	unripe, immature
+неприметно	imperceptibly
+несчастие	misfortune (= несчастье)
+отвлечённо	abstractly
+словенский	Slavonic
+созерцатель	contemplative, contemplator
+церковность	churchliness, ecclesiastical character
+чуждаться	to shun, keep aloof (from)
+безотрадный	cheerless, bleak
+безусловность	unconditionality
+гармонически	harmoniously	cog
+изгоняться	to be banished
+келлия	(monastic) cell
+многочисленность	numerousness
+недоверчивость	mistrust
+односторонность	one-sidedness
+осушать	to drain, empty
+прозвание	nickname, appellation
+раздробленность	fragmentation
+светскость	worldliness, secular character
+бесчестие	dishonour
+выводной	derived, deduced
+ежеминутный	momentary, constant
+запутанность	confusion, entanglement
+лях	Pole (old name)
+местопребывание	seat, abode
+наружно	outwardly
+наукообразный	scientific in form, systematic
+неизменённый	unchanged
+подлунный	sublunary, earthly
+потемнение	darkening
+уния	(Church) Union, the Uniate Church
+шаткость	instability
+гадательный	conjectural
+гностический	gnostic	cog
+западно-европейский	West European
+иудейство	Judaism
+магометанин	Muslim (Mohammedan)
+несомненность	certainty
+общежительный	communal; (of monasteries) cenobitic
+объемлющий	embracing, comprehensive
+преклониться	to bow down (before)
+рассудочность	rationalism, the rule of discursive reason
+свидетельствующий	testifying
+своекорыстный	self-interested
+седалище	seat
+сличение	comparison, collation
+хиромантия	palmistry	cog
+# Names, compounds and archaic forms (not in the frequency list):
+августин	Augustine (St Augustine of Hippo)	name
+аристотель	Aristotle	name
+афон	Mount Athos	name
+бакон	(Francis) Bacon	name
+варлаам	Barlaam (of Calabria, 14th-c. monk)	name
+византия	Byzantium	name
+владимир	(St) Vladimir, who baptised Rus'	name
+герсон	(Jean) Gerson, French theologian	name
+египет	Egypt	name
+ериген	(John Scotus) Eriugena	name
+иоанн	John; (Іоаннъ Грозный) Ivan the Terrible	name
+киприан	(St) Cyprian of Carthage	name
+колумб	Columbus	name
+константинополь	Constantinople	name
+локк	(John) Locke	name
+лютер	(Martin) Luther	name
+нестор	Nestor (the chronicler)	name
+николай	Nicholas (here Pope Nicholas I)	name
+нил	Nil (Sorsky), Russian monastic teacher	name
+петербург	St Petersburg	name
+петрарка	Petrarch	name
+платон	Plato	name
+польша	Poland	name
+рига	Riga	name
+русь	Rus', old Russia	name
+сирия	Syria	name
+тертуллиан	Tertullian	name
+фома	Thomas (Ѳома Кемпійскій: Thomas à Kempis)	name
+кемпийский	(Thomas) à Kempis	name
+хомяков	(A. S.) Khomyakov	name
+царьград	Tsargrad, Constantinople	name
+шевырёв	(S. P.) Shevyryov, literary historian	name
+шлецер	(A. L. von) Schlözer, historian	name
+штраус	(D. F.) Strauss, author of the Life of Jesus	name
+юм	(David) Hume	name
+сорский	Sorsky (Nil Sorsky)	name
+москвитянин	Moskvityanin (Moscow journal)	name
+киреевский	Kireyevsky	name
+истор	(abbr.) history	skip
+москвит	(abbr.) Moskvityanin	skip
+прим	(abbr.) note	skip
+проф	(abbr.) professor	skip
+русск	(abbr.) Russian	skip
+св	(abbr.) святой: St, Saint
+беззаконность	lawlessness
+благообразие	comeliness, seemly appearance
+богословско-философский	theologico-philosophical
+вдохновительный	inspiring
+взаимно-условный	mutually conditioning
+вкрасться	to creep in
+внутренно	inwardly (= внутренне)
+возрасти	to grow, increase
+воспитаться	to be brought up, be formed
+вотчинник	hereditary landowner
+выключая	excepting, except
+вырастать	to grow (up), arise
+выработывать	to work out, develop (= вырабатывать)
+выработываться	to be worked out, develop
+выспорить	to win by argument (выспоренный трактатъ: a treaty won by disputation)
+втеснить	to force in, thrust in
+голо-рассудочный	barely rationalistic, purely of the discursive reason
+громадность	hugeness, enormity
+грубо-чувственный	crudely sensual
+досягаться	to be attained
+древне-римский	ancient Roman
+древне-русский	Old Russian
+древне-языческий	ancient pagan
+древнеклассический	of classical antiquity
+европейско-русский	European-Russian, Europeanised Russian
+единомысленно	unanimously, of one mind
+единомысленный	like-minded, unanimous
+епископство	bishopric, see
+застольный	table (adj.) (застольныя пѣсни: drinking songs)
+изгладить	to efface
+изнеженность	effeminacy, softness
+изобретаться	to be invented
+инквизиционный	of the Inquisition
+исходящий	proceeding, coming (from)
+корыстно-деятельный	self-interested and busy
+кругообращение	circulation
+латинянин	Latin, Roman Catholic
+лично-духовный	personal and spiritual
+магометанский	Mohammedan, Muslim
+мерность	measuredness
+местничество	mestnichestvo (precedence by ancestry among Muscovite nobles)
+многовековый	centuries-old
+надзвёздный	above the stars, supercelestial
+наружно-правильный	outwardly regular
+невыисканный	unsought, unaffected
+неизлишний	not superfluous
+неискажённый	undistorted
+неискусственный	unartificial, natural
+неиспорченный	unspoiled, uncorrupted
+неистинный	untrue, false
+неоценённый	unappreciated; inestimable
+непогрешаемость	infallibility
+непредупреждённый	unprejudiced, open
+непримирённый	unreconciled
+неравновесие	imbalance
+неразвитие	lack of development
+неразобранный	unsorted, unexamined
+нераскаянный	unrepentant (нераскаянно: unrepentantly)
+несвязанный	unbound, unconnected
+неудовлетворительность	unsatisfactoriness
+нечувственный	non-sensuous, supersensible
+-нибудь	some-, any- (когда нибудь = когда-нибудь: some day, ever)
+новорождаться	to be born anew
+новоспущенный	newly launched
+номиналист	nominalist	cog
+нравственно-семейный	moral and familial
+обсуживаться	to be discussed, considered (= обсуждаться)
+обще-церковный	common to the whole Church
+обще-человеческий	common to all mankind
+отваживать	to risk (отваживать жизнь: to risk one's life)
+отвлеченно-логический	abstract-logical
+отвлеченно-рассудочный	abstractly rationalistic
+отвлеченно-рациональный	abstractly rational
+отвлеченно-умственный	abstractly intellectual
+отвлеченно-философский	abstractly philosophical
+отделенность	separateness
+отторгнуться	to break away, tear oneself away
+переменять	to change
+переобразовать	to re-form, transform
+переобразовывать	to re-form, transform
+по-преимуществу	pre-eminently, chiefly
+повидимому	apparently (= по-видимому)
+подражательность	imitativeness
+поземельный	landed, of land (поземельная собственность: landed property)
+полудуховный	half-spiritual
+полускотский	half-brutish
+почерпать	to draw (from)
+правительствовать	to govern, rule
+прение	debate, dispute
+прикрышка	cover, screen
+примешать	to admix, add
+проростание	sprouting, growing through
+противность	contrariety, opposition
+разграниченность	demarcation, separateness
+размерять	to measure out
+разновидный	various
+разномыслие	difference of opinion, dissent
+разноречить	to contradict, disagree
+разрозненность	disconnectedness
+расчёт	calculation, reckoning
+распадение	disintegration, falling apart
+рассудочно-метафизический	rationalistic-metaphysical
+римско-западный	Roman-Western
+розыскание	investigation, research
+руководительный	guiding
+руководствовать	to guide
+рыцарско-монашеский	of knightly-monastic (orders)
+самовластвовать	to rule autonomously, hold sway
+самодвижно	self-movingly, by its own motion
+самодвижный	self-moving
+самодвижущийся	self-moving
+самозаконность	autonomy, self-legislation
+самознание	self-knowledge
+самомнительный	self-conceited
+самоотвержение	self-denial
+саморазвивающийся	self-developing
+самоуправный	arbitrary, self-willed
+светски-правительственный	secular-governmental
+светско-духовный	secular and ecclesiastical
+силлогистический	syllogistic	cog
+славолюбие	love of glory
+следственно	consequently (= следовательно)
+словопрение	verbal dispute, wrangling
+смешанность	mixedness
+согласить	to reconcile, harmonise
+сознать	to realise, become conscious of
+сопроникновение	mutual interpenetration
+сопроницание	mutual interpenetration
+спорно-буквальный	contentiously literal
+среднесословный	of the middle estate
+сухо-логический	drily logical
+существенно-христианский	essentially Christian
+сцепливание	linking together, concatenation
+талисманический	talismanic
+теозофский	theosophical	cog
+тривенчанный	triple-crowned (the Pope, with his tiara)
+уважаться	to be respected
+узы	bonds, ties
+уклонить	to divert, turn aside
+упражнять	to exercise, train
+усваивать	to adopt, assimilate
+усовершение	perfection
+успокаивать	to calm, satisfy
+успокаиваться	to calm down, rest content
+устраивать	to arrange, organise
+устраиваться	to be arranged, take shape
+утратиться	to be lost
+франкский	Frankish
+чисто-христианский	purely Christian
+чувственно-духовный	sensuous-spiritual
+шеститысячелетний	six-thousand-year
+щеголеватость	foppishness, dandyism
+эманципация	emancipation	cog
+эпархия	diocese, eparchy
+яркий	bright, vivid
+частный	particular, private
+наружный	outward, external
+короче	shorter; closer (короче познакомиться: to get to know better); in short
+незыблемо	firmly, unshakeably

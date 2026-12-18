@@ -1,19 +1,26 @@
-// Title page and reader's guide for the glossed edition of «Девятнадцатый вѣкъ».
+// Title page and reader's guide for one piece of the glossed edition.
+// `meta` is the piece's text/NAME.toml.
 #import "edition.typ": soft, faint
 
-#let front(known: 1000, repeat: 3, gap: 3, cognates: false) = {
+#let front(meta, known: 1000, repeat: 3, gap: 3, cognates: false) = {
+  let md(s) = eval(s, mode: "markup")
   page(header: none, footer: none, {
     set align(center)
     v(5.5cm)
     text(size: 13pt, tracking: 0.06em)[ИВАНЪ КИРѢЕВСКІЙ]
     v(0.9cm)
-    text(size: 26pt, weight: "bold")[Девятнадцатый вѣкъ]
+    block(width: 88%, par(justify: false, leading: 0.5em,
+      text(size: if meta.title.len() > 60 { 20pt } else { 26pt }, weight: "bold", meta.title)))
+    if "subtitle" in meta {
+      v(0.15cm)
+      text(size: 13pt, meta.subtitle)
+    }
     v(0.35cm)
-    text(size: 13pt, style: "italic")[1832]
+    text(size: 13pt, style: "italic", meta.year)
     v(1.6cm)
     text(size: 11pt, fill: soft, lang: "en")[A reading edition with glosses on every page]
     v(1fr)
-    text(size: 9pt, fill: soft, lang: "en")[Text: _Полное собраніе сочиненій И. В. Кирѣевскаго_, т. I, Москва: Путь, 1911, pp. 85–108]
+    text(size: 9pt, fill: soft, lang: "en")[Text: _Полное собраніе сочиненій И. В. Кирѣевскаго_, т. #meta.volume, Москва: Путь, 1911, pp. #meta.pages]
   })
 
   page(header: none, footer: none)[
@@ -23,13 +30,13 @@
 
     = About this edition
 
-    Kireyevsky's essay appeared in the first issue of his journal _Европеец_ (1832), which the authorities closed down after its second issue, partly because of this essay. The text here is that of the 1911 collected works, in its original (pre-1918) spelling. Small grey numbers in the text mark where the pages of the 1911 volume begin; the header gives the 1911 pages that each page covers.
+    #md(meta.about) The text here is that of the 1911 collected works, in its original (pre-1918) spelling. Small grey numbers in the text mark where the pages of the 1911 volume begin; the header gives the 1911 pages that each page covers.
 
-    The text was taken from the text layer of the scan, checked against an independent OCR and against the page images, and corrected; italics, which the text layer lacked, were restored from the page images. Three misprints of 1911 have been corrected: соображеніямъ (p. 97; 1911 сображеніямъ), разнообразно (p. 98; разнобразно), благоденствіе (p. 106; блогоденствіе).
+    The text was taken from the text layer of the scan, checked against an independent OCR and against the page images, and corrected; italics, which the text layer lacked, were restored from the page images. #md(meta.at("corrections", default: ""))
 
     = The glosses
 
-    The glosses assume a reader who knows the #known most frequent Russian words (by the lemma frequency list of Lyashevskaya and Sharoff, based on the Russian National Corpus). Every other word is glossed at the foot of the page where it occurs, at its first occurrence on that page, and marked in the text with a dotted underline. A word comes back in the glosses on a later page if it occurs there at least #gap pages after it was last glossed, on #repeat pages at most. Archaic words, archaic forms, set phrases and common words used in an unfamiliar sense are glossed whatever their frequency#if not cognates [; international words such as революція or философія are not]. The words that are not glossed are listed, with their meanings, in a separate glossary of basic vocabulary (19vek-glossary.pdf).
+    The glosses assume a reader who knows the #known most frequent Russian words (by the lemma frequency list of Lyashevskaya and Sharoff, based on the Russian National Corpus). Every other word is glossed at the foot of the page where it occurs, at its first occurrence on that page, and marked in the text with a dotted underline. A word comes back in the glosses on a later page if it occurs there at least #gap pages after it was last glossed, on #repeat pages at most. Archaic words, archaic forms, set phrases and common words used in an unfamiliar sense are glossed whatever their frequency#if not cognates [; international words such as революція or философія are not]. The words that are not glossed are listed, with their meanings, in the glossary of basic vocabulary (glossary.pdf) that serves all the pieces of this edition.
 
 
     Each gloss gives the word as printed, in *bold*; the dictionary form in modern spelling, in _italics_, where it differs; and the meaning in this context. Grey labels: #text(fill: soft)[part.] participle, #text(fill: soft)[ger.] gerund (adverbial participle), #text(fill: soft)[comp.] comparative, #text(fill: soft)[superl.] superlative.

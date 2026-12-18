@@ -9,7 +9,8 @@ volume.
 
 Usage:
   tools/extract.py PDF FIRST_PDF_PAGE LAST_PDF_PAGE FIRST_PRINTED_PAGE HEAD OUT
-e.g.
+HEAD is the running head; give several, separated by "|", when it differs
+between left and right pages. e.g.
   tools/extract.py scans/kireevsky_pss_tom1_1911__ocr.pdf 91 114 85 \
       "ДЕВЯТНАДЦАТЫЙ ВѢКЪ." text/19vek.raw.txt
 """
@@ -24,12 +25,21 @@ def page_lines(pdf, n):
     out = subprocess.run(
         ["pdftotext", "-layout", "-f", str(n), "-l", str(n), pdf, "-"],
         check=True, capture_output=True, text=True).stdout
-    return out.replace("\f", "").split("\n")
+    # the book's quotes are „…“; the text layer gives the closing one as "
+    return out.replace("\f", "").replace('"', "“").split("\n")
+
+
+def head_key(s):
+    """A running head reduced to its letters, robust to the usual OCR slips:
+    page numbers with debris ("•208", "17&"), 0 for О, Ъ/Ь for Ѣ."""
+    toks = [t for t in s.split() if not re.fullmatch(r"[•*.,-]*\d{2,}[&*.,•-]*", t)]
+    s = " ".join(toks).upper().replace("0", "О")
+    s = re.sub(r"[^\w]|\d|_", "", s)
+    return s.translate(str.maketrans("ЬѢ", "ЪЪ"))
 
 
 def is_head(line, head):
-    s = line.strip()
-    return s.replace(" ", "").strip("0123456789") == head.replace(" ", "")
+    return any(head_key(line) == head_key(h) for h in head.split("|"))
 
 
 def split_page(lines, head, first):
@@ -42,14 +52,15 @@ def split_page(lines, head, first):
             continue
         if is_head(ln, head):
             continue
-        if re.fullmatch(r"\s*\d+\s*\*\s*", ln):          # signature mark "7*"
+        if re.fullmatch(r"\s*\d{1,2}\s*\*?\s*", ln):     # signature mark "7*" (or "7")
             continue
         if first and not body and (ln.startswith(" " * 8)):
             title.append(ln.strip())                       # centred title
             continue
-        if re.match(r"\s*[*•]\s*\)", ln):                   # footnote start
+        m = re.match(r"\s*([*•♦]{1,3})\s*\)\s*", ln)       # footnote start: *) or **)
+        if m:
             in_notes = True
-            notes.append((True, re.sub(r"^\s*[*•]\s*\)\s*", "", ln).rstrip()))
+            notes.append((True, ln[m.end():].rstrip()))   # notes go in order; *) for all
             continue
         indent = len(ln) - len(ln.lstrip(" "))
         if in_notes:

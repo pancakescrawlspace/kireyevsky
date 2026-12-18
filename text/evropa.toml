@@ -1,0 +1,11 @@
+# Metadata for one piece of the edition. Strings in `about` and
+# `corrections` are Typst markup (_italics_).
+title = "О характерѣ просвѣщенія Европы и о его отношеніи къ просвѣщенію Россіи"
+subtitle = "Письмо къ гр. Е. Е. Комаровскому"
+running = "О характерѣ просвѣщенія Европы"
+year = "1852"
+volume = "I"
+pages = "174–222"
+pdf-pages = "180–228"
+about = "Written as a letter to Count E. E. Komarovsky, the essay was first printed in the _Московскій сборникъ_ of 1852, with passages cut by the censor. The 1911 edition restored them from M. A. Venevitinov's article in _Русскій архивъ_ (1897)."
+corrections = ""

@@ -1,0 +1,10 @@
+# Metadata for one piece of the edition. Strings in `about` and
+# `corrections` are Typst markup (_italics_).
+title = "Девятнадцатый вѣкъ"
+running = "Девятнадцатый вѣкъ"
+year = "1832"
+volume = "I"
+pages = "85–108"          # in the 1911 volume
+pdf-pages = "91–114"      # in the scan
+about = "Kireyevsky's essay appeared in the first issue of his journal _Европеец_ (1832), which the authorities closed down after its second issue, partly because of this essay."
+corrections = "Three misprints of 1911 have been corrected: соображеніямъ (p. 97; 1911 сображеніямъ), разнообразно (p. 98; разнобразно), благоденствіе (p. 106; блогоденствіе)."

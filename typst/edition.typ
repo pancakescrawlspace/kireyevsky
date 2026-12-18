@@ -42,7 +42,7 @@
 
 #let render-seg(s, marked, mark) = {
   if "pb" in s { page-marker(s.pb) }
-  else if "n" in s { super[\*)] }
+  else if "n" in s { super(marked.at("n" + str(s.n), default: "*") + ")") }
   else if "s" in s { [ ] }
   else {
     let c = if s.i == 1 { emph(s.t) } else { s.t }
@@ -54,7 +54,9 @@
 
 #let essay-title(body) = align(center, block(above: 1.0cm, below: 0.35cm,
   text(size: 19pt, weight: "bold", body)))
+#let essay-sub(body) = align(center, block(above: 0.2cm, below: 0.25cm, text(size: 12pt, body)))
 #let essay-date(body) = align(center, block(below: 0.7cm, text(size: 12pt, style: "italic", body)))
+#let section-gap = v(1.1em)
 #let section-rule = align(center, block(above: 0.7em, below: 0.9em,
   line(length: 3cm, stroke: 0.5pt + soft)))
 
@@ -62,11 +64,15 @@
 #let render-text(data, a, b, marked, mark) = {
   for blk in data.blocks {
     let (s, e) = (calc.max(blk.start, a), calc.min(blk.end, b))
-    if s > e or (s == e and blk.kind != "rule") { continue }
-    if blk.kind == "rule" { if blk.start >= a and blk.start < b { section-rule } ; continue }
+    if s > e or (s == e and blk.kind not in ("rule", "gap")) { continue }
+    if blk.kind in ("rule", "gap") {
+      if blk.start >= a and blk.start < b { if blk.kind == "rule" { section-rule } else { section-gap } }
+      continue
+    }
     let body = render-segs(data.segs.slice(s, e), marked, mark)
     if blk.kind == "title" { essay-title(body) }
     else if blk.kind == "date" { essay-date(body) }
+    else if blk.kind == "sub" { essay-sub(body) }
     else {
       let first = s == blk.start
       let last = e == blk.end
@@ -99,7 +105,9 @@
   block(above: 0.9em, below: 0.35em, line(length: 2.2cm, stroke: 0.4pt + soft))
   set text(size: 9pt)
   set par(first-line-indent: (amount: indent, all: true), leading: 0.5em, spacing: 0.4em)
-  for i in ids { par[\*) #render-segs(data.notes.at(i), marked, mark)] }
+  for (k, i) in ids.enumerate() {
+    par[#("*" * (k + 1))) #render-segs(data.notes.at(i), marked, mark)]
+  }
 }
 
 // ------------------------------------------------------------ pagination
@@ -140,6 +148,8 @@
 #let page-body(data, a, b, history, p, mark, fill: false) = {
   let (occs, notes) = occurrences-in(data, a, b)
   let (marked, list) = select(data, occs, history, p)
+  // the notes on this page are marked *), **), … in order, as in 1911
+  for (k, id) in notes.enumerate() { marked.insert("n" + str(id), "*" * (k + 1)) }
   render-text(data, a, b, marked, mark)
   if notes.len() > 0 { notes-block(data, notes, marked, mark) }
   if fill { v(1fr) }

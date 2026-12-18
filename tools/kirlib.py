@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 class Para:
     """A paragraph (or a piece of one) on one page."""
     def __init__(self, kind, text, cont=False):
-        self.kind = kind          # "p", "title", "date", "rule", "note"
+        self.kind = kind          # "p", "title", "sub", "date", "rule", "note"
         self.text = text          # with _italic_ markup
         self.cont = cont          # continues a paragraph from the previous page
 
@@ -29,8 +29,10 @@ def read_text(path):
             pages[-1][1].append(Para("title", line[7:]))
         elif line.startswith("@date "):
             pages[-1][1].append(Para("date", line[6:]))
-        elif line == "@rule":
-            pages[-1][1].append(Para("rule", ""))
+        elif line.startswith("@sub "):
+            pages[-1][1].append(Para("sub", line[5:]))
+        elif line in ("@rule", "@gap"):           # section break: a rule, or space
+            pages[-1][1].append(Para(line[1:], ""))
         elif line.startswith("*) "):
             pages[-1][1].append(Para("note", line[3:]))
         elif line.startswith("+ "):
@@ -40,12 +42,15 @@ def read_text(path):
     return pages
 
 
-WORD = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*")
+# A stress mark (combining acute, as in что́, бо́льшія) belongs to its word.
+ACUTE = "\u0301"
+WORD = re.compile(r"[^\W\d_](?:[^\W\d_]|\u0301)*(?:-[^\W\d_](?:[^\W\d_]|\u0301)*)*")
 
 
 def words(text):
-    """Word tokens with their spans, ignoring the italic markup."""
-    return [(m.group(0), m.start(), m.end()) for m in WORD.finditer(text)]
+    """Word tokens with their spans, ignoring the italic markup. The token is
+    given without stress marks; its span includes them."""
+    return [(m.group(0).replace(ACUTE, ""), m.start(), m.end()) for m in WORD.finditer(text)]
 
 
 # ------------------------------------------------------- spelling → modern
@@ -128,8 +133,13 @@ def analyse(word):
         if p and p[0].is_known:
             return c, p[0].normal_form, str(p[0].tag), True
     best = next((c for c in cands if not OLD_LOOKING.search(c)), cands[0])
-    if "-" in best:
-        return best, best, "", False
+    if "-" in word:
+        # a compound (отвлеченно-разсудочное, Европейско-Русскомъ): inflect by
+        # its last part, keep the others as they are (modernised)
+        head, _, last = word.rpartition("-")
+        mod, lemma, tag, known = analyse(last)
+        first = "-".join(analyse(h)[0] for h in head.split("-"))
+        return first + "-" + mod, first.lower() + "-" + lemma, tag, known
     p = m.parse(best)[0]
     return best, p.normal_form, str(p.tag), False
 
