@@ -5,6 +5,7 @@ A reading edition of I. V. Kireyevsky's essays (from the 1911 *Полное со
 words glossed in English at the foot of every page. Done so far, from vol. 1:
 
 - `19vek`: *Девятнадцатый вѣкъ* (1832), pp. 85–108
+- `khomyakov`: *Въ отвѣтъ А. С. Хомякову* (1838), pp. 109–120
 - `evropa`: *О характерѣ просвѣщенія Европы и о его отношеніи къ
   просвѣщенію Россіи* (1852), pp. 174–222
 

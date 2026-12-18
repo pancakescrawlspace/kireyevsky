@@ -123,7 +123,7 @@ lemma	gloss	flags
 взгляд	look, view
 окружающий	surrounding
 холодный	cold	easy
-расчёт	calculation
+расчёт	calculation, reckoning
 беспристрастный	impartial
 соображение	consideration, reasoning
 всеобщий	universal, general
@@ -2266,7 +2266,7 @@ lemma	gloss	flags
 тощий	lean, meagre
 достойно	worthily (достойно замѣчанія: worthy of note)
 незаметный	imperceptible
-подлый	base, mean
+подлый	low-born, of the common people (old sense); base, mean
 правитель	ruler
 склонность	inclination
 университетский	university (adj.)
@@ -2993,7 +2993,6 @@ lemma	gloss	flags
 разномыслие	difference of opinion, dissent
 разноречить	to contradict, disagree
 разрозненность	disconnectedness
-расчёт	calculation, reckoning
 распадение	disintegration, falling apart
 рассудочно-метафизический	rationalistic-metaphysical
 римско-западный	Roman-Western
@@ -3031,7 +3030,6 @@ lemma	gloss	flags
 теозофский	theosophical	cog
 тривенчанный	triple-crowned (the Pope, with his tiara)
 уважаться	to be respected
-узы	bonds, ties
 уклонить	to divert, turn aside
 упражнять	to exercise, train
 усваивать	to adopt, assimilate
@@ -3048,8 +3046,251 @@ lemma	gloss	flags
 щеголеватость	foppishness, dandyism
 эманципация	emancipation	cog
 эпархия	diocese, eparchy
-яркий	bright, vivid
-частный	particular, private
-наружный	outward, external
 короче	shorter; closer (короче познакомиться: to get to know better); in short
 незыблемо	firmly, unshakeably
+# --- Added for «Въ отвѣтъ А. С. Хомякову» (1838):
+момент	moment; stage, phase	cog
+сын	son (Сынъ: the Son, in the Trinity)
+плохой	bad (хуже: worse)
+спрашивать	to ask
+начальник	head, chief, leader
+дорогой	dear, expensive, costly
+уходить	to go away, withdraw
+собираться	to gather; to intend
+герой	hero
+музыка	music	cog
+договор	agreement, contract (общественный договоръ: the social contract)
+уметь	to know how, be able
+журнал	journal, periodical	cog
+рано	early
+сильно	strongly, greatly
+деревня	village; countryside
+нормальный	normal, regular	cog
+составить	to compose, make up, form
+иностранный	foreign
+теория	theory	cog
+неожиданно	unexpectedly
+упасть	to fall
+поверить	to believe, trust
+рассматривать	to examine, consider
+список	list; (manuscript) copy
+означать	to mean, signify
+тень	shadow, shade
+законодательство	legislation
+литературный	literary
+приказ	order, command; (in old Muscovy) government office, prikaz
+учить	to teach; to learn
+переговоры	negotiations
+ввести	to introduce, bring in
+грех	sin
+перевести	to translate; to transfer
+важно	importantly; it is important
+голый	naked, bare
+сельский	village (adj.), rural
+вооружённый	armed
+найтись	to be found
+продавать	to sell
+возвращение	return
+строй	order, system, structure
+вступить	to enter (вступать въ переговоры: to enter into negotiations)
+временной	temporary; temporal, worldly (= временный)
+неизвестно	unknown
+верно	truly, correctly; probably
+оттого	therefore, that is why
+мирный	peaceful
+впоследствии	subsequently, later
+привычка	habit
+жаловаться	to complain
+родить	to give birth (to), bring forth
+критика	criticism	cog
+избрать	to choose, elect
+захватить	to seize
+когда-нибудь	some day, ever
+открываться	to open, be revealed
+воспользоваться	to make use (of), take advantage (of)
+лекция	lecture	cog
+невероятный	incredible
+полиция	police	cog
+рассчитать	to calculate (разсчитанный: calculated)
+окружение	surrounding; encirclement
+оценивать	to assess, appreciate
+божественный	divine
+независимо	independently
+изучить	to study, learn
+бродить	to wander, roam
+устав	rule, statute (of an order)
+браться	to be taken; to take up, undertake
+меч	sword
+сообразить	to consider, think out
+приобретение	acquisition
+ценить	to value
+подобно	like, similarly
+смешно	funny, ridiculous
+нарушать	to violate, break
+откровенно	frankly
+блестеть	to shine, glitter
+роскошный	luxurious
+вводить	to introduce
+предлагаться	to be put, be proposed
+дрова	firewood
+продаваться	to be sold
+годиться	to be fit, do (for)
+благоприятный	favourable
+христианин	Christian
+условный	conventional, conditional; agreed upon
+деться	to get to, vanish (куда дѣлось?: where has it gone?)
+отчаянный	desperate
+извлечь	to extract, derive
+переносить	to carry over; to endure
+уступить	to yield, cede
+романтический	romantic	cog
+возвращать	to return, bring back
+повсюду	everywhere
+разорвать	to tear apart
+прощение	forgiveness (прощеніе грѣховъ: remission of sins)
+неверный	unfaithful, false; (as noun) infidel
+дуб	oak
+издалёка	from afar
+жилище	dwelling
+разбойник	robber, brigand
+возражение	objection, rejoinder
+горожанин	townsman, burgher
+ниже	lower, below
+выдумать	to invent, make up
+отделить	to separate
+неправильно	incorrectly
+ограничиться	to be limited (to)
+припомнить	to recall
+превосходство	superiority
+различаться	to differ
+бессильный	powerless
+спорный	disputed, contentious
+троица	Trinity
+упрекать	to reproach
+подчинение	subjection, subordination
+одолеть	to overcome, get the upper hand
+управляемый	governed, ruled
+богатырь	(epic) hero, bogatyr
+мудрец	sage, wise man
+склоняться	to incline, lean
+рабство	slavery, servitude
+грабить	to rob, plunder
+теперешний	present, present-day
+отрицание	negation, denial
+исправление	correction
+заиграть	to begin to play, sparkle
+нутро	interior, inside
+сатира	satire	cog
+бесполезно	uselessly
+примесь	admixture
+искажение	distortion
+привить	to graft; to inoculate
+даровать	to grant, bestow
+служитель	servant, minister
+обдумать	to think over
+управляться	to be governed
+изыскание	investigation, research
+предопределить	to predetermine
+ускоренный	accelerated
+эгоизм	egoism	cog
+переписывать	to copy (out)
+наперёд	beforehand, in advance
+обозначиться	to appear, become marked
+властитель	ruler, sovereign
+шайка	gang, band
+назваться	to call oneself, be called
+поверка	verification, test
+художество	art; (pl.) the arts
+убийственный	murderous, deadly
+проницательный	penetrating, perspicacious
+аристократический	aristocratic	cog
+покровительство	protection, patronage
+оригинальность	originality	cog
+покорять	to subdue, conquer
+индивидуум	individual	cog
+католицизм	Catholicism	cog
+подвластный	subject (to)
+смыкаться	to close, join together
+отшельник	hermit
+причислить	to count among, rank with
+сумасшествие	madness
+положим	let us suppose
+безнаказанно	with impunity
+апатия	apathy	cog
+раздор	discord
+аристократия	aristocracy	cog
+бездушный	soulless
+земледелец	farmer, tiller
+инквизиция	Inquisition	cog
+истреблять	to destroy, exterminate
+предательский	treacherous
+устроенный	organised, arranged
+отверженный	rejected, outcast
+рационализм	rationalism	cog
+чувственность	sensuality
+сходка	(village) assembly, gathering
+несбывшийся	unfulfilled
+перевесить	to outweigh
+честной	honest (= честный)
+разрушитель	destroyer
+крестоносец	crusader
+приятность	pleasantness, amenity
+протестантизм	Protestantism	cog
+исказиться	to be distorted
+самоуправство	arbitrariness, taking the law into one's own hands
+беззаконный	lawless
+вече	veche, popular assembly (of old Russian towns)
+неуместно	out of place, inappropriately
+обольстительный	seductive
+однолетний	one-year-old; annual
+раздолье	freedom, wide expanse
+раскольник	schismatic, Old Believer
+рассадник	nursery, seedbed
+предводительство	leadership, command
+услужить	to do a service (to)
+ракита	willow (brittle willow)
+неустройство	disorder
+убиение	killing, slaying
+характеристический	characteristic	cog
+энциклопедист	Encyclopedist	cog
+изолированность	isolation	cog
+неудовлетворительно	unsatisfactorily
+плодоносный	fruitful, fertile
+самовластный	autocratic, absolute; self-willed
+разрознить	to scatter, disunite
+вводитель	introducer
+вотще	in vain	arch
+впродолжение	during (= в продолжение)
+г-н	Mr (= господин)
+греко-языческий	Greek-pagan
+единовластие	autocracy, sole rule
+единовластный	autocratic
+иезуитизм	Jesuitism	cog
+извнутри	from within (= изнутри)
+иисус	Jesus	name
+индустриализм	industrialism	cog
+исаак	Isaac (Исаакъ Сиринъ: Isaac the Syrian, 7th-c. ascetic writer)	name
+истребиться	to be destroyed
+исхождение	derivation, issuing (from); (theol.) procession
+латы	armour
+-летие	-year period (1000-лѣтіе: a thousand years)
+недостаться	to fail to come to (недоставшійся: which did not pass (to))
+непогрешимый	infallible
+непризнающий	not recognising
+нововводительный	innovating
+опричина	oprichnina (Ivan the Terrible's state within the state)
+самовластие	absolute power, autocracy; arbitrary rule
+своекорыстие	self-interest
+своемыслие	thinking for oneself, independence of mind
+сирин	the Syrian (Исаакъ Сиринъ: Isaac the Syrian)	name
+сопрокосновение	contact
+стоглавый	of a hundred chapters (Стоглавый Соборъ: the Hundred Chapters Council, 1551)
+талейран	Talleyrand	name
+уничтожиться	to be destroyed, vanish
+устроительный	ordering, organising
+ущелье	gorge, ravine
+филантропия	philanthropy	cog
+лудвиг	Louis (Лудвигъ Филиппъ: Louis-Philippe)	name
+филипп	Philippe (Лудвигъ Филиппъ: Louis-Philippe)	name
+христос	Christ	name
+читаный	read (читаны: were read)
