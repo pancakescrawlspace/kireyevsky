@@ -9,6 +9,12 @@ words glossed in English at the foot of every page. Done so far:
 
     python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # once
     .venv/bin/python tools/build.py text/19vek.txt        # → build/19vek.pdf
+                                                          #   build/19vek-glossary.pdf
+
+The second PDF is the glossary of basic vocabulary: every word of the essay
+that the footers leave out because the reader is assumed to know it (and the
+other words within the known range), with its forms as printed; the
+international words are a section of their own. It follows `--known`.
 
 Needs `typst` (0.15), poppler (`pdftotext`, `pdftoppm`) and, for checking
 a new text, `tesseract` with `rus`. Font: PT Serif.
@@ -16,7 +22,7 @@ a new text, `tesseract` with `rus`. Font: PT Serif.
 ### Tuning the level
 
 - `--known N`: the reader is assumed to know the N most frequent lemmas
-  (default 1000; glosses exist for everything above rank 300).
+  (default 1000; every word of the essay has a gloss, so any level works).
   Per page at 1000: about 55 glosses; at 2000: 50; at 3000: 45.
 - `--repeat R`, `--gap G`: a word is glossed again on a later page at least
   G pages after the last time, on R pages at most (defaults 3, 3).

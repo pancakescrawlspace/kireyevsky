@@ -269,7 +269,7 @@ lemma	gloss	flags
 разуметь	to understand, mean	arch
 материальный	material
 большинство	majority
-есть	(is)	skip
+есть	is; there is, there are (present tense of быть)	easy
 противоположность	opposite, contrast
 кой	which (= который)	arch
 заключаться	to consist (в: in), lie (in)
@@ -909,7 +909,6 @@ lemma	gloss	flags
 языческий	pagan
 христианство	Christianity	cog
 усиление	strengthening
-многосторонний	many-sided
 окружающее	surroundings, what surrounds
 окружающие	surroundings, what surrounds
 беспрестанно	incessantly
@@ -1268,3 +1267,199 @@ lemma	gloss	flags
 спать	to sleep
 миллион	million	cog
 читать	to read
+# --- The most frequent words (rank ≤ 300). They are never glossed at the
+# --- foot of the page at the usual levels; they are here for the separate
+# --- glossary of basic words (build/NAME-glossary.pdf).
+в	in, into; at (во, въ = в)
+не	not
+на	on, onto; at; for
+я	I (мнѣ = мне: to me, me)
+быть	to be (будет: will be; был, была, было, были: was, were)
+он	he, it (его: him, his, its; ему: to him; о нём: about him, about it)
+с	with (+ instr.); from, off (+ gen.) (со, съ = с)
+что	what; that (conjunction)
+по	along, about; according to; by; (+ dat.) in, through
+это	this, that, it; this is
+она	she, it (её, ея: her, its; ей: to her; ею, нею: by her)
+этот	this
+к	to, towards (къ = к)
+но	but
+они	they (их: them, their; им: to them; ими: by them)
+мы	we (нас: us; нам: to us; нами: by us)
+как	how; as, like
+из	from, out of
+который	which, who, that
+то	that; then; (то… то) now… now
+за	behind, beyond; for; (+ instr.) after
+свой	one's own (my, your, his, her, its, our, their own)
+весь	all, the whole (всѣ = все: all, everybody)
+год	year (лет: years, gen. pl.)
+от	from; against; because of
+так	so, thus, like this
+о	about, of (обо, объ = о)
+для	for
+же	(emphasis) and, but; the very (тот же: the same)
+все	everything; all the time, still (= всё; всѣ is the plural of весь)
+тот	that, the one (тот же: the same)
+мочь	can, to be able (может: can, may)
+вы	you (plural, polite) (вас, вам, вами)
+человек	person, man (pl. люди: people)
+такой	such, such a
+сказать	to say, tell (сказанное: what has been said)
+только	only; just
+или	or (или… или: either… or)
+еще	still, yet; more, another
+бы	(marks a condition or wish: would)
+себя	oneself, itself (myself, himself…; себѣ: to oneself)
+один	one; alone; a certain
+уже	already; (with a negation) no longer
+до	until, up to; before
+время	time (pl. времена)
+если	if
+сам	oneself, itself (himself, herself…); by oneself
+когда	when
+другой	other, another, different
+вот	here (is), there (is); that's
+говорить	to speak, talk, say (говорено: it has been said)
+наш	our, ours
+мой	my, mine
+знать	to know
+стать	to become; to begin; (не станем + infinitive) will not
+при	at, in the presence of; under, in the time of
+чтобы	in order to, so that
+жизнь	life
+первый	first
+два	two
+день	day
+новый	new
+рука	hand, arm
+даже	even
+раз	time, once (несколько раз: several times)
+где	where
+там	there
+под	under, below
+можно	one can, it is possible
+какой	what, which; what kind of
+после	after
+работа	work, task
+без	without
+самый	the very, the most (самый + adjective: superlative)
+потом	then, afterwards
+хотеть	to want
+ли	whether, if (question particle)
+слово	word
+идти	to go, proceed
+большой	big, great (больше: more, larger)
+место	place
+иметь	to have
+тут	here; then
+каждый	each, every
+друг	friend (друг друга: each other)
+нет	no; there is no
+теперь	now
+ни	(not) even; (ни… ни) neither… nor
+тогда	then, at that time
+видеть	to see
+вопрос	question
+здесь	here
+потому	therefore (потому что: because)
+сторона	side
+какой-то	some (or other), a certain
+думать	to think
+сделать	to do, make (perfective)
+жить	to live
+чем	than; (instr. of что) by what, (о чем) about what
+мир	world (old spelling міръ; миръ = peace)
+последний	last; latest; the latter
+случай	case, occasion; chance
+более	more
+делать	to do, make
+что-то	something
+смотреть	to look, watch
+ребенок	child (pl. дети)
+сила	strength, force, power
+конец	end
+перед	before, in front of
+несколько	several, a few; somewhat
+система	system	cog
+всегда	always
+работать	to work
+между	between, among
+три	three
+часть	part, share
+спросить	to ask
+город	town, city
+дать	to give
+также	also, too
+понимать	to understand
+отношение	relation, relationship; attitude
+именно	precisely, namely, exactly
+хотя	although
+над	above, over
+русский	Russian
+прийти	to come, arrive (придти = прийти)
+стоить	to cost; to be worth
+почти	almost
+земля	earth, land, ground
+общий	general, common, public
+машина	machine	cog
+однако	however (однакоже = однако же)
+отец	father
+высокий	high, tall (высший: higher, highest, supreme)
+остаться	to remain, be left
+начать	to begin, start
+час	hour; time, moment
+право	right; law
+главный	main, chief
+увидеть	to see, catch sight of
+дверь	door
+казаться	to seem (кажется: it seems)
+история	history; story	cog
+власть	power, authority
+закон	law
+голос	voice
+найти	to find
+вообще	in general, generally
+тысяча	thousand
+вместе	together
+маленький	small, little (меньше: less, smaller)
+некоторый	some, certain
+решить	to decide; to solve
+результат	result	cog
+ночь	night (ночью: at night)
+никогда	never
+имя	name
+область	region; field, domain
+молодой	young
+пройти	to pass, go through
+статья	article; item
+оно	it
+государственный	of the state, governmental
+полный	full, complete
+принять	to take, accept, adopt
+народ	people, nation
+никакой	no, none at all
+развитие	development
+процесс	process	cog
+суд	court; judgement
+давать	to give
+старый	old
+условие	condition
+средство	means, remedy
+помнить	to remember
+путь	way, path, road
+душа	soul
+куда	where (to), whither
+нужно	it is necessary, one must
+нужный	necessary, needed
+форма	form	cog
+связь	link, connection
+находиться	to be (situated), to be found
+многий	many (многие: many people)
+собственный	own; proper (собственно: strictly speaking)
+снова	again
+качество	quality; (въ качествѣ) as
+мысль	thought, idea
+дорога	road, way
+государство	state
+данные	data, the given facts

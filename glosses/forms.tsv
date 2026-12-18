@@ -2,7 +2,7 @@ form	lemma	gloss	flags
 # Per-form overrides, keyed by the form as printed (lower case, old spelling).
 # lemma: the dictionary form to show and to look up in lexicon.tsv;
 # gloss/flags, if given, replace the lexicon's for this form.
-немъ	он		skip
+немъ	он		easy
 данныя	данные	data, the given facts
 мира	мир	peace (old spelling миръ; міръ = world)	sense
 валтеръ	вальтер	Walter (Scott)	name
@@ -41,7 +41,7 @@ form	lemma	gloss	flags
 римлянахъ	римлянин
 самопознавшееся	самопознавший
 старинно-русскому	старинно-русский	old-Russian, of ancient Russia
-тою	тот		skip
+тою	тот		easy
 созрѣлъ	созреть
 мъ	м		skip
 ночью	ночь		easy
@@ -81,3 +81,7 @@ form	lemma	gloss	flags
 соотвѣтственность	соответственность
 то-есть	то есть	that is
 подлежащихъ	подлежащий
+всѣ	весь
+этимъ	этот
+этого	этот
+этомъ	этот

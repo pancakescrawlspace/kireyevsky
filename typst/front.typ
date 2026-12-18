@@ -29,7 +29,8 @@
 
     = The glosses
 
-    The glosses assume a reader who knows the #known most frequent Russian words (by the lemma frequency list of Lyashevskaya and Sharoff, based on the Russian National Corpus). Every other word is glossed at the foot of the page where it occurs, at its first occurrence on that page, and marked in the text with a dotted underline. A word comes back in the glosses on a later page if it occurs there at least #gap pages after it was last glossed, on #repeat pages at most. Archaic words, archaic forms, set phrases and common words used in an unfamiliar sense are glossed whatever their frequency#if not cognates [; international words such as революція or философія are not]. 
+    The glosses assume a reader who knows the #known most frequent Russian words (by the lemma frequency list of Lyashevskaya and Sharoff, based on the Russian National Corpus). Every other word is glossed at the foot of the page where it occurs, at its first occurrence on that page, and marked in the text with a dotted underline. A word comes back in the glosses on a later page if it occurs there at least #gap pages after it was last glossed, on #repeat pages at most. Archaic words, archaic forms, set phrases and common words used in an unfamiliar sense are glossed whatever their frequency#if not cognates [; international words such as революція or философія are not]. The words that are not glossed are listed, with their meanings, in a separate glossary of basic vocabulary (19vek-glossary.pdf).
+
 
     Each gloss gives the word as printed, in *bold*; the dictionary form in modern spelling, in _italics_, where it differs; and the meaning in this context. Grey labels: #text(fill: soft)[part.] participle, #text(fill: soft)[ger.] gerund (adverbial participle), #text(fill: soft)[comp.] comparative, #text(fill: soft)[superl.] superlative.
 

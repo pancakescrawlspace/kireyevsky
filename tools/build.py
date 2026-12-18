@@ -71,8 +71,9 @@ HINTS = [("GRND", "ger."), ("PRTF", "part."), ("PRTS", "part."),
 
 class Occurrence:
     """One glossable word or phrase in the text."""
-    def __init__(self, key, form, lemma, hint, gloss, flags, spans, rank):
+    def __init__(self, key, form, lemma, hint, gloss, flags, spans, rank, head=""):
         self.key, self.form, self.lemma, self.hint = key, form, lemma, hint
+        self.head = head  # dictionary form, as the glossary shows it
         self.gloss, self.flags, self.spans, self.rank = gloss, flags, spans, rank
 
 
@@ -139,7 +140,7 @@ def occurrences(plain, lexicon, forms, phrases, missing, page):
         shown_lemma = "" if (norm(mod) == norm(lemma) or "name" in flags) else lemma
         form = w if "name" in flags else low
         found.append((i, Occurrence(norm(lemma), form, shown_lemma, hint, gloss, flags,
-                                    [(s, e)], rank)))
+                                    [(s, e)], rank, head=lemma)))
     found.sort(key=lambda x: x[0])
     return [o for _, o in found]
 
@@ -149,10 +150,80 @@ def wanted(o, args):
     if "skip" in f or "easy" in f:
         return False
     if "cog" in f:
-        return args.cognates
+        return args.cognates and o.rank > args.known
     if o.key.startswith("phr:") or f & {"arch", "sense", "name"}:
         return True
     return o.rank > args.known
+
+
+# --------------------------------------------------------------- glossary
+
+def first_letters(s, n):
+    return norm(s).replace("-", "")[:n]
+
+
+def glossary(vocab, lexicon, args):
+    """The words the footers leave out because the reader is assumed to know
+    them (rank ≤ known, or flagged easy/cog), and every other word of rank
+    ≤ known: one entry per lemma, with its forms as printed. A form far from
+    its headword in the alphabet (его → он) gets a cross-reference.
+    International words (cog) form a section of their own."""
+    entries = {}
+    for o in vocab:
+        if o.key.startswith("phr:") or "name" in o.flags:
+            continue
+        key, flags, head, gloss = o.key, set(o.flags), o.head, o.gloss
+        lex = lexicon.get(key)
+        # placeholder entries such as тем "(from тот)" point to their lemma
+        if lex and "skip" in lex[1]:
+            m = re.search(r"from (\S+?)\)$", lex[0])
+            if not m or norm(m.group(1)) not in lexicon:
+                continue
+            key = head = norm(m.group(1))
+            lex, flags, gloss = lexicon[key], lexicon[key][1], lexicon[key][0]
+        # leave out what is skipped, and rarer words that the footers gloss
+        if "skip" in flags or (wanted(o, args) and o.rank > args.known):
+            continue
+        main = lex[0] if lex and "skip" not in lex[1] else gloss
+        if main == "?":
+            continue
+        e = entries.setdefault(key, {"head": head, "gloss": main, "forms": {},
+                                     "extra": {}, "cog": "cog" in flags})
+        if "ё" in head and "ё" not in e["head"]:
+            e["head"] = head
+        e["forms"][o.form] = norm(K.analyse(o.form)[0])
+        if gloss != "?" and gloss not in e["gloss"]:
+            e["extra"][o.form] = gloss
+    items, xrefs = [], {}
+    for key, e in entries.items():
+        h = norm(e["head"])
+        n = 2 if len(h) >= 2 else 1
+        forms = sorted((f for f in e["forms"] if norm(f) != h), key=lambda f: e["forms"][f])
+        for f in forms:
+            if first_letters(e["forms"][f], n) != first_letters(h, n):
+                x = xrefs.setdefault((f, e["cog"]), {"sort": e["forms"][f], "to": []})
+                if e["head"] not in x["to"]:
+                    x["to"].append(e["head"])
+        items.append({"sort": h, "head": e["head"], "gloss": e["gloss"], "forms": forms,
+                      "extra": [[f, g] for f, g in e["extra"].items()], "cog": e["cog"]})
+    items += [{"sort": x["sort"], "xref": [f], "to": x["to"], "cog": cog}
+              for (f, cog), x in xrefs.items()]
+    items.sort(key=lambda it: (it["sort"].replace("-", " "), "xref" in it))
+
+    def section(cog):
+        groups = []
+        for it in (it for it in items if it["cog"] == cog):
+            # consecutive cross-references to the same headword become one
+            if "xref" in it and groups and "xref" in groups[-1]["items"][-1] \
+                    and groups[-1]["items"][-1]["to"] == it["to"]:
+                groups[-1]["items"][-1]["xref"] += it["xref"]
+                continue
+            letter = it["sort"][0].upper()
+            if not groups or groups[-1]["letter"] != letter:
+                groups.append({"letter": letter, "items": []})
+            groups[-1]["items"].append(it)
+        return groups
+    return {"main": section(False), "cog": section(True)}
 
 
 # ------------------------------------------------------------------ output
@@ -198,7 +269,7 @@ def segments(plain, italics, spans, notes_at):
 def build(args):
     lexicon, forms, phrases = load_glosses()
     pages = K.read_text(args.text)
-    missing, occs, blocks, segs, notes = {}, [], [], [], []
+    missing, occs, blocks, segs, notes, vocab = {}, [], [], [], [], []
     # author's footnotes, in order; their markers "*)" are matched in order
     note_texts = [p for _, paras in pages for p in paras if p.kind == "note"]
     marker_count = 0
@@ -206,6 +277,7 @@ def build(args):
     def gloss_spans(plain, page):
         spans = []
         for o in occurrences(plain, lexicon, forms, phrases, missing, page):
+            vocab.append(o)
             if not wanted(o, args):
                 continue
             i = len(occs)
@@ -254,6 +326,17 @@ def build(args):
         f"#front(known: {args.known}, repeat: {args.repeat}, gap: {args.gap}, "
         f"cognates: {'true' if args.cognates else 'false'})",
         f'#essay(json("{os.path.basename(jpath)}"), running: {tstr(args.running)})', ""]))
+    # the separate glossary of basic words
+    gdata = glossary(vocab, lexicon, args)
+    gdata["settings"] = {"title": args.title, "known": args.known}
+    gjson = args.gtyp[:-4] + ".json"
+    json.dump(gdata, open(gjson, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    open(args.gtyp, "w", encoding="utf-8").write("\n".join([
+        f'#import "{typst_dir}/glossary.typ": *',
+        f'#glossary(json("{os.path.basename(gjson)}"))', ""]))
+    count = lambda sec: (sum("head" in it for g in sec for it in g["items"]),
+                         sum("xref" in it for g in sec for it in g["items"]))
+    args.gcount = (*count(gdata["main"]), count(gdata["cog"])[0])
     return missing
 
 
@@ -277,6 +360,8 @@ def main():
     name = os.path.splitext(os.path.basename(args.text))[0]
     args.typ = os.path.join(K.ROOT, "build", name + ".typ")
     args.out = args.out or os.path.join(K.ROOT, "build", name + ".pdf")
+    args.gtyp = os.path.join(K.ROOT, "build", name + "-glossary.typ")
+    args.gout = args.out[:-4] + "-glossary.pdf"
     missing = build(args)
     if missing:
         print(f"{len(missing)} lemmas above rank 300 have no gloss yet:")
@@ -290,6 +375,12 @@ def main():
     g = [s["glosses"] for s in stats]
     print(f"wrote {args.out}: {len(stats)} text pages, {sum(g)} glosses "
           f"(per page: min {min(g)}, max {max(g)}, mean {sum(g) / len(g):.1f})")
+    subprocess.run(["typst", "compile", "--root", K.ROOT, args.gtyp, args.gout], check=True)
+    pages = subprocess.run(["pdfinfo", args.gout], capture_output=True, text=True).stdout
+    pages = re.search(r"Pages:\s+(\d+)", pages).group(1)
+    words, xr, cog = args.gcount
+    print(f"wrote {args.gout}: {pages} pages, {words} words, {xr} cross-references, "
+          f"{cog} international words")
 
 
 if __name__ == "__main__":
