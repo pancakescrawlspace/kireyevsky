@@ -19,6 +19,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import tomllib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -42,8 +43,8 @@ def read_tsv(path):
 
 def load_glosses(piece=None):
     """The shared lexicon, form overrides and phrases; with a piece, its own
-    glosses (glosses/NAME.lexicon.tsv, NAME.forms.tsv: senses right only in
-    that text) are laid over the shared ones."""
+    glosses (glosses/NAME.lexicon.tsv, NAME.forms.tsv, NAME.phrases.tsv:
+    senses right only in that text) are laid over the shared ones."""
     lexicon = {}
     paths = [os.path.join(GLOSSES, "lexicon.tsv")]
     if piece and os.path.exists(os.path.join(GLOSSES, piece + ".lexicon.tsv")):
@@ -58,10 +59,15 @@ def load_glosses(piece=None):
     for path in paths:
         for form, lemma, gloss, flags in read_tsv(path):
             forms[form] = (lemma, gloss or None, set(flags.split()) if flags else None)
+    # a piece's own phrases (foreign passages, say) come first
     phrases = []
-    for pattern, gloss, flags, _ in read_tsv(os.path.join(GLOSSES, "phrases.tsv")):
-        phrases.append((pattern, re.compile(r"(?<!\S)(?:" + pattern + r")(?!\S)", re.I),
-                        gloss, set(flags.split())))
+    paths = [os.path.join(GLOSSES, "phrases.tsv")]
+    if piece and os.path.exists(os.path.join(GLOSSES, piece + ".phrases.tsv")):
+        paths.insert(0, os.path.join(GLOSSES, piece + ".phrases.tsv"))
+    for path in paths:
+        for pattern, gloss, flags, _ in read_tsv(path):
+            phrases.append((pattern, re.compile(r"(?<!\S)(?:" + pattern + r")(?!\S)", re.I),
+                            gloss, set(flags.split())))
     return lexicon, forms, phrases
 
 
@@ -118,7 +124,15 @@ def occurrences(plain, lexicon, forms, phrases, missing, page):
                 continue
             for k in range(i, j):
                 covered[k] = True
-            form = plain[toks[i][1]:toks[j - 1][2]].lower()
+            # the phrase as printed: foreign ones keep their capitals, and a
+            # long one (a sentence in German, say) is cut to its ends
+            if j - i > 6:
+                form = (plain[toks[i][1]:toks[i + 2][2]] + " … "
+                        + plain[toks[j - 2][1]:toks[j - 1][2]])
+            else:
+                form = plain[toks[i][1]:toks[j - 1][2]]
+            if not re.search("[a-zA-Z]", form):
+                form = form.lower()
             found.append((i, Occurrence("phr:" + pattern, form, "", "", gloss, flags,
                                         [(s, e) for _, s, e in toks[i:j]], 0)))
     for i, (w, s, e) in enumerate(toks):
@@ -333,7 +347,7 @@ def build(name, meta, args):
             if p.kind == "note":
                 continue
             plain, italics = strip_markup(p.text)
-            spans = gloss_spans(plain, num) if p.kind == "p" else []
+            spans = gloss_spans(plain, num) if p.kind in ("p", "head", "right", "verse") else []
             notes_at = []
             for m in re.finditer(r"\*+\)", plain):     # *) or **)
                 notes_at.append((m.start(), m.end() - m.start(), marker_count))
@@ -358,7 +372,7 @@ def build(name, meta, args):
         '#import "/typst/edition.typ": *',
         '#import "/typst/front.typ": *',
         f'#let meta = toml("/text/{name}.toml")',
-        "#show: edition.with(title: meta.title)",
+        '#show: edition.with(title: meta.title, author: meta.at("author", default: "Иванъ Кирѣевскій"))',
         f"#front(meta, known: {args.known}, repeat: {args.repeat}, gap: {args.gap}, "
         f"cognates: {'true' if args.cognates else 'false'})",
         f'#essay(json("{name}.json"), running: meta.running)', ""]))
@@ -422,6 +436,7 @@ def main():
         if args.no_pdf:
             continue
         typ = os.path.join(K.ROOT, "build", name + ".typ")
+        print(f"{name}: typesetting ({time.strftime('%H:%M:%S')})", flush=True)
         compile_typst(typ, typ[:-4] + ".pdf")
         q = subprocess.run(["typst", "eval", "--root", K.ROOT, "--in", typ,
                             "query(<page-stats>).map(it => it.value)"],
@@ -434,6 +449,7 @@ def main():
     if args.no_pdf:
         return
     gtyp, (words, xr, cog) = write_glossary(vocab, all_pieces, args)
+    print(f"glossary: typesetting ({time.strftime('%H:%M:%S')})", flush=True)
     compile_typst(gtyp, gtyp[:-4] + ".pdf")
     pages = subprocess.run(["pdfinfo", gtyp[:-4] + ".pdf"], capture_output=True,
                            text=True).stdout

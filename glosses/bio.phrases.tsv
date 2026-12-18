@@ -1,0 +1,76 @@
+pattern	gloss	flags
+# Phrases of «Матеріалы для біографіи» only: mostly the German, French,
+# Italian and Latin passages, which the word glosses leave alone. Same columns
+# as phrases.tsv; these are tried before the shared ones, longest first.
+alle tage und jeden augenblick .*? bekannt zu machen	(Germ.) Every day and at any moment I shall be most delighted to see you, but on Wednesdays you must promise me to spend the evening with me in any case, for that is when all my friends usually gather; it will give me great pleasure to make you acquainted with my family
+ja wohl sie können vielleicht recht haben .*? hegelischen system	(Germ.) Yes indeed! You may well be right, but this opinion belongs rather to the Schellingian than to the Hegelian system
+die tage vergingen für uns sehr einförmig .*? er öffnet mir	(Germ.) The days passed very monotonously for us; I go to his door, knock a couple of times, he opens to me
+herr professor möchte aber es voraus wissen .*? eingeladen	(Germ.) But the professor would like to know beforehand, since several others are invited as well
+über viehzucht und ackerbau in deutschland und besonders in bayern	(Germ.) on cattle-breeding and agriculture in Germany, and particularly in Bavaria
+morgen geh ich zu ihm sage ihm das und das	(Germ.) Tomorrow I'll go to him and tell him this and that
+encyclopädie der philosoph wissenschaften von hegel	(Germ.) Hegel's Encyclopaedia of the Philosophical Sciences
+encyclopédie der philosoph wissenschaften von hegel	(Germ.) Hegel's Encyclopaedia of the Philosophical Sciences
+que je n ai point mérité	(Fr.; Racine, Britannicus) that I have deserved …
+ni cet excès d honneur ni cette indignité	(Fr.) … neither this excess of honour nor this indignity
+un grand homme pour son valet de chambre	(Fr.) a great man to his valet (no man is a hero to his valet)
+il y avait du génie dans son style	(Fr.) there was genius in his style
+qu il doit écrire très joliment	(Fr.) that he must write very prettily
+nobilissimo viro jean v kireiwsky	(Lat.) to the most noble man Jean von Kireyevsky
+frau majorin von radowitz	(Germ.) Mrs Major von Radowitz, the major's wife
+das ist ein verrückter kerl	(Germ.) he's a crazy fellow
+journal de st pétersbourg	Journal de St.-Pétersbourg, the government's French-language paper
+la muette de portici	La Muette de Portici, Auber's opera
+cette profanation	(Fr.) this profanation (… of genius shocked me)
+du génie m a choqué	(Fr.) (this profanation) of genius shocked me
+sind noch im werden	(Germ.) are still in the making
+das schwarzhaupterhaus	(Germ.) the House of the Blackheads (a merchants' guild)
+fragments philosophiques	(Fr.) Philosophical Fragments, Cousin's book
+il parnasso italiano	(It.) The Italian Parnassus, an anthology
+cavallieri maffei	(It.) Cavaliere (Sir) Maffei
+frau generalin von	(Germ.) Mrs General von …, the general's wife
+unter den linden	Unter den Linden ("under the lime trees"), Berlin's avenue
+ancora piu dolce	(It.) sweeter still
+date mi mangiare	(It.) give me something to eat
+verrückter kerl	(Germ.) crazy fellow
+die mittelstrasse	(Germ.) Middle Street
+die domkirche	(Germ.) the cathedral
+revue encyclop	the Revue encyclopédique, a Paris review
+nec plus ultra	(Lat.) no further; the utmost limit
+à la santé	(Fr.) "for health": plain chocolate, sold as a remedy
+mit aufwartung	(Germ.) with service
+poste[- ]restante	(Fr.) to be called for, at the post office
+chef d oeuvre	(Fr.) masterpiece
+far niente	(It.) doing nothing (dolce far niente: sweet idleness)
+böse laune	(Germ.) bad temper
+weh dem	(Germ.) woe to him (who, far from parents and brothers, leads a lonely life: Goethe, Iphigenie)
+das rechte	(Germ.) what is right
+a parte	(It.) apart, of its own
+heimweh	(Germ.) homesickness
+vorschmack	(Germ.) foretaste
+studiosus	(Lat.) student
+handbücher	(Germ.) handbooks, manuals
+gemüthlicher	(Germ.) genial, good-natured
+conséquent	(Fr.) consistent
+landmiliz	(Germ.) country militia
+witz	(Germ.) joke, witticism
+erdkunde	(Germ.) Ritter's Geography
+thiergarten	the Tiergarten, Berlin's park
+teresienwiese	the Theresienwiese, the Munich fairground
+octoberfest	the Oktoberfest
+katchen	Käthchen (Kleist's play Das Käthchen von Heilbronn)
+stehely	Stehely's, a Berlin café
+hegel(?: (?:ю|ем))?	Hegel	name
+wallenstein(?: [aа])?	Wallenstein, Schiller's play	name
+cousin	(Victor) Cousin, French philosopher	name
+stuhr	(P. F.) Stuhr, historian	name
+rühl	Rühl, a painter	name
+hotte	Hotte (perhaps H. G. Hotho, Hegel's pupil)	name
+dubois	Dubois's (an eating house)	name
+andrieux	Andrieux's (a Moscow restaurant)	name
+bocaccio	Boccaccio	name
+alfieri	Alfieri	name
+vinet	(Alexandre) Vinet, Swiss Protestant theologian	name
+ultra	(Fr.) an ultra, an extremist
+werden	(Germ.) werden, "to become", the future auxiliary
+von	von, the German noble particle
+w	(A. A.) Voeikova (Woeikoff), Zhukovsky's niece	name

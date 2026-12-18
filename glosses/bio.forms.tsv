@@ -1,0 +1,38 @@
+form	lemma	gloss	flags
+# Form overrides for «Матеріалы для біографіи» only. Same columns as forms.tsv.
+поля	поль	Paul (Жанъ Поль: Jean Paul, the German writer)	name
+губ	губернатор	(abbr.) governor
+ген	генерал	(abbr.) general (Ген. Губ.: governor-general)
+полевымъ	полевой	(N. A.) Polevoy, journalist	name
+полевыхъ	полевой	Polevoys (critics like N. A. Polevoy)	name
+вѣну	вена	Vienna	name
+орелъ	орёл	Orel (the town)	name
+душею	душа	(with one's) soul
+спалъ	спать	slept
+воскресенье	воскресенье	Sunday
+жук	жуковский	(abbr.) Zhukovsky	name
+солом	соломон	(abbr.) Solomon (Кн. Премудр. Солом.: the Wisdom of Solomon)
+языковымъ	языков	(N. M.) Yazykov, poet	name
+ан	ан	(abbr.) Andreyevich	skip
+графу	граф	count
+опалъ	опал	Opal (Kireyevsky's tale)	name
+ник	николай	(abbr.) Nikolai	skip
+ив	иван	(abbr.) Ivan, Ivanovich	skip
+сер	серебро	(руб. сер.: silver roubles)
+нашли	найти		easy
+сѣли	сесть		easy
+семъ	сей	this (при семъ: herewith)	sense
+як	яков	(abbr.) Yakov	skip
+степ	степан	(abbr.) Stepanovich	skip
+ахиллы	ахилл	Achilles	name
+перовскій	перовский	(V. A.) Perovsky	name
+павлова	павлов	(M. G.) Pavlov, professor of physics	name
+бонами	бонами	Bonamy, a French general	name
+борису	борис	Boris (Godunov, Pushkin's play)	name
+максима	максим	Maximus (the Confessor)	name
+одиссею	одиссея	the Odyssey (Zhukovsky's translation)	name
+везти-съ	везти	to carry, sir (-съ: polite particle)
+вѣны	вена	Vienna	name
+вѣнѣ	вена	Vienna	name
+горе	горе	grief, sorrow (Горе отъ ума: Woe from Wit, Griboyedov's comedy)	sense
+вину	вина	cause (theol.); fault, guilt	sense

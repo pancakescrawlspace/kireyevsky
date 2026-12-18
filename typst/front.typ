@@ -7,10 +7,11 @@
   page(header: none, footer: none, {
     set align(center)
     v(5.5cm)
-    text(size: 13pt, tracking: 0.06em)[ИВАНЪ КИРѢЕВСКІЙ]
+    text(size: 13pt, tracking: 0.06em, upper(meta.at("author", default: "Иванъ Кирѣевскій")))
     v(0.9cm)
-    block(width: 88%, par(justify: false, leading: 0.5em,
-      text(size: if meta.title.len() > 60 { 20pt } else { 26pt }, weight: "bold", meta.title)))
+    block(width: 100%, par(justify: false, leading: 0.5em,
+      text(size: if meta.title.len() > 60 { 20pt } else { 26pt }, weight: "bold",
+           hyphenate: false, meta.title)))
     if "subtitle" in meta {
       v(0.15cm)
       text(size: 13pt, meta.subtitle)

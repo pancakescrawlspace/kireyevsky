@@ -19,8 +19,8 @@
 #let text-width = 210mm - 2 * margins.x
 #let text-height = 297mm - margins.top - margins.bottom
 
-#let edition(title: "", body) = {
-  set document(title: title, author: "Иван Киреевский")
+#let edition(title: "", author: "Иванъ Кирѣевскій", body) = {
+  set document(title: title, author: author)
   set page(paper: "a4", margin: margins)
   set text(font: "PT Serif", size: body-size, lang: "ru", fill: ink, hyphenate: true)
   set par(justify: true, leading: 0.66em, spacing: 0.66em,
@@ -56,6 +56,17 @@
   text(size: 19pt, weight: "bold", body)))
 #let essay-sub(body) = align(center, block(above: 0.2cm, below: 0.25cm, text(size: 12pt, body)))
 #let essay-date(body) = align(center, block(below: 0.7cm, text(size: 12pt, style: "italic", body)))
+// Lines set apart in letters: a heading or salutation (centred), a date or
+// signature (flush right), a line of verse.
+#let text-head(body) = align(center, block(above: 1.1em, below: 0.6em, body))
+#let text-right(body) = block(width: 100%, above: 0.5em, below: 0.5em, {
+  set par(first-line-indent: 0pt, justify: false)
+  align(right, body)
+})
+#let text-verse(body) = pad(left: 3em, {
+  set par(first-line-indent: 0pt, justify: false, hanging-indent: 1em)
+  body
+})
 #let section-gap = v(1.1em)
 #let section-rule = align(center, block(above: 0.7em, below: 0.9em,
   line(length: 3cm, stroke: 0.5pt + soft)))
@@ -73,6 +84,9 @@
     if blk.kind == "title" { essay-title(body) }
     else if blk.kind == "date" { essay-date(body) }
     else if blk.kind == "sub" { essay-sub(body) }
+    else if blk.kind == "head" { text-head(body) }
+    else if blk.kind == "right" { text-right(body) }
+    else if blk.kind == "verse" { text-verse(body) }
     else {
       let first = s == blk.start
       let last = e == blk.end

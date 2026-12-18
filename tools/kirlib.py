@@ -31,6 +31,9 @@ def read_text(path):
             pages[-1][1].append(Para("date", line[6:]))
         elif line.startswith("@sub "):
             pages[-1][1].append(Para("sub", line[5:]))
+        elif line.startswith(("@head ", "@right ", "@verse ")):  # set apart:
+            kind, _, rest = line[1:].partition(" ")      # centred, flush right, verse line
+            pages[-1][1].append(Para(kind, rest))
         elif line in ("@rule", "@gap"):           # section break: a rule, or space
             pages[-1][1].append(Para(line[1:], ""))
         elif line.startswith("*) "):
