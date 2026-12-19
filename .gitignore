@@ -1,4 +1,5 @@
 scans/
 .venv/
-build/
+build/*
+!build/*.pdf
 __pycache__/

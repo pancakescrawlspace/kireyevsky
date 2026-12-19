@@ -10,6 +10,8 @@ words glossed in English at the foot of every page. Done so far, from vol. 1:
 - `khomyakov`: *Въ отвѣтъ А. С. Хомякову* (1838), pp. 109–120
 - `evropa`: *О характерѣ просвѣщенія Европы и о его отношеніи къ
   просвѣщенію Россіи* (1852), pp. 174–222
+- `nachala`: *О необходимости и возможности новыхъ началъ для философіи*
+  (1856), pp. 223–264
 
 ## Build
 
@@ -24,6 +26,11 @@ full build in tmux through `tools/build_job.sh`:
 
     tmux new-session -d -s build -c .
     tmux send-keys -t build 'bash tools/build_job.sh build/build.log 2>&1 | tee -ai build/build.log' Enter
+
+The PDFs in `build/` are kept in the repository, so that they can be read
+online; the other build files are not. A change to the shared glosses can
+change every piece: rebuild all of them before committing it, or at least the
+pieces whose words it touches.
 
 `build/glossary.pdf` is the glossary of basic vocabulary, shared by all the
 pieces: every word that the footers leave out because the reader is assumed

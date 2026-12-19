@@ -1,0 +1,10 @@
+# Metadata for one piece of the edition. Strings in `about` and
+# `corrections` are Typst markup (_italics_).
+title = "О необходимости и возможности новыхъ\u00a0началъ для\u00a0философіи"
+running = "О новыхъ началахъ философіи"
+year = "1856"
+volume = "I"
+pages = "223–264"
+pdf-pages = "229–270"
+about = "Kireyevsky's last essay, printed in the Slavophile journal _Русская Бесѣда_ (1856, book II), the year of his death. The censor struck out a passage whose place in the text can no longer be found; the 1911 editors give it in their notes: „чтобы даже внутренній приговоръ совѣсти, болѣе или менѣе очищенной, онъ не признавалъ, мимо согласія другихъ разумѣтельныхъ силъ, за конечный приговоръ высшей справедливости“ (that he should not take even the inner verdict of conscience, more or less purified, for the final verdict of the highest justice, without the assent of the other powers of the understanding)."
+corrections = "Four misprints of 1911 have been corrected: возвращался (p. 235; 1911 возращался), былъ (p. 240; 1911 быль), отъ (p. 263; 1911 оть) and, in a note, Объ (p. 260; 1911 Обь)."
